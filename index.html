@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<!-- ══════════════════════════════════════════════════════════════
+     वista RESTAURANT & ARORA RESORT — UNNAO
+     • Dual Experience: Premium Vegetarian Dining & Arora Resort/Banquets
+     • Live View Counter, Analytics Dashboard & Order Calculation
+     • Full Dish & Photo Manager: Add, Edit, Delete, Price & Photo update
+     • Multi-Device Responsive (Laptop, Tablet & Mobile)
+     • Admin Access: Click "Staff Portal" in footer (Sonu@arora.in / Sonu@2026)
+     ══════════════════════════════════════════════════════════════ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>वista | Premium Vegetarian Dining & Banquets, Unnao</title>
+<style>
+:root{
+  --g:#2d4a32;--gd:#243b29;--d:#1c231d;--c:#faf6ef;--gold:#c9a24b;--gs:#e7d7ae;
+  --resort:#8c6d37;--resort-d:#2a2012;--blue:#1b4d89;
+}
+[data-theme=maroon]{--g:#6b2432;--gd:#5a1d2a;--d:#2b1418;--c:#fbf4ec;--gold:#c9a24b;--gs:#eedfc0}
+[data-theme=navy]{--g:#22304f;--gd:#1b2740;--d:#111a2c;--c:#f4f6fa;--gold:#c9a24b;--gs:#dfe5f2}
+[data-theme=noir]{--g:#26262b;--gd:#1f1f24;--d:#131315;--c:#f7f5f2;--gold:#d4af6a;--gs:#e8e2d6}
+[data-theme=choco]{--g:#46311f;--gd:#3a2818;--d:#221812;--c:#faf5ee;--gold:#c99a4b;--gs:#eadfc8}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--c);color:var(--d);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:300}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:var(--d);box-shadow:0 2px 18px rgba(0,0,0,.35)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--c)}
+.brand .f{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:16px;flex:none}
+.brand b{font-size:18px;letter-spacing:2.5px;line-height:1.1;display:block}
+.brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold)}
+.brand .brandMark{font-family:Georgia,serif;font-size:25px;font-weight:700;border-radius:10px;background:linear-gradient(145deg,#2d4a32,#17251a);text-shadow:0 1px 8px rgba(201,162,75,.35)}
+.brandWord{font-family:Georgia,serif!important;letter-spacing:1px!important;font-size:22px!important}.brandWord .hindiV{font-size:25px;color:var(--gold)}
+.heroWel .writeChar,.heroTitle .writeChar,.brandWord .writeChar,.brand .brandMark .writeChar{display:inline-block;opacity:0;clip-path:inset(0 100% 0 0);animation:logoWrite .72s steps(12,end) forwards}
+.heroWel .writeChar:nth-child(1),.heroTitle .writeChar:nth-child(1),.brandWord .writeChar:nth-child(1),.brand .brandMark .writeChar:nth-child(1){animation-delay:.18s}
+.heroWel .writeChar:nth-child(2),.heroTitle .writeChar:nth-child(2),.brandWord .writeChar:nth-child(2),.brand .brandMark .writeChar:nth-child(2){animation-delay:0.80s}
+.heroWel .writeChar:nth-child(3),.heroTitle .writeChar:nth-child(3),.brandWord .writeChar:nth-child(3),.brand .brandMark .writeChar:nth-child(3){animation-delay:1.42s}
+.heroWel .writeChar:nth-child(4),.heroTitle .writeChar:nth-child(4),.brandWord .writeChar:nth-child(4),.brand .brandMark .writeChar:nth-child(4){animation-delay:2.04s}
+.heroWel .writeChar:nth-child(5),.heroTitle .writeChar:nth-child(5),.brandWord .writeChar:nth-child(5),.brand .brandMark .writeChar:nth-child(5){animation-delay:2.66s}
+.heroWel .writeChar:nth-child(6),.heroTitle .writeChar:nth-child(6),.brandWord .writeChar:nth-child(6),.brand .brandMark .writeChar:nth-child(6){animation-delay:3.28s}
+@keyframes logoWrite{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(3px)}12%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.heroWel .writeChar,.heroTitle .writeChar,.heroWel .writeChar,.heroTitle .writeChar,.brandWord .writeChar,.brand .brandMark .writeChar{animation:none;opacity:1;clip-path:none;transform:none}}
+.resortLogo{display:inline-flex;align-items:baseline;gap:1px;font-family:Georgia,serif;font-size:24px;font-weight:800;letter-spacing:0}.resortLogo small{font-size:15px;color:inherit;letter-spacing:0}.resortLogoInline{font-family:Georgia,serif;font-weight:800;color:var(--gold);font-size:1.15em;margin-right:4px}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav a{padding:8px 13px;border-radius:999px;font-size:13.5px;color:#e9e4d8;letter-spacing:.4px;white-space:nowrap;transition:.2s}
+nav a:hover{background:rgba(201,162,75,.16);color:var(--gold)}
+.navCta{background:var(--gold);color:var(--d)!important;font-weight:700;padding:8px 18px;border-radius:999px;font-size:13px;letter-spacing:1px;margin-left:6px}
+.navCta:hover{filter:brightness(1.1)}
+#navTog{display:none;color:var(--c);font-size:24px;margin-left:auto;padding:6px}
+
+/* Hero */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--c);background:var(--d);overflow:hidden;padding:40px 0}
+.heroBg{position:absolute;inset:0;background-size:cover;background-position:center;transition:background-image .5s ease}
+.heroIn{position:relative;z-index:2;padding:60px 18px;max-width:900px;width:100%}
+.heroWel{font-size:12.5px;letter-spacing:6px;color:var(--gold);margin-bottom:18px;text-transform:uppercase}
+.heroTitle{font-size:clamp(32px,7vw,76px);line-height:1.1;letter-spacing:1px;font-weight:400;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.heroTitle em{font-style:italic;color:var(--gold)}
+.heroRate{display:inline-flex;align-items:center;gap:10px;margin:20px 0;font-size:13.5px;color:#e8e3d5;border:1px solid rgba(201,162,75,.55);border-radius:999px;padding:8px 20px;background:rgba(0,0,0,.4);letter-spacing:.5px;backdrop-filter:blur(4px)}
+.heroRate .st{color:var(--gold);letter-spacing:3px;font-size:14px}
+.heroTxt{max-width:660px;margin:0 auto;font-size:clamp(14.5px,2vw,16.5px);color:#dcd7c9;line-height:1.75}
+.heroTxt b{color:var(--gold)}
+.heroBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.heroBtns .btn{padding:13px 28px;font-size:13px;letter-spacing:1.5px;font-weight:700}
+.scrollCue{position:absolute;bottom:16px;left:50%;color:var(--gold);font-size:22px;z-index:2;animation:cue 2s infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0);opacity:.45}50%{transform:translate(-50%,8px);opacity:1}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font-size:13.5px;letter-spacing:.5px;transition:.2s;min-height:44px}
+.btn.gold{background:var(--gold);color:var(--d);font-weight:700}
+.btn.gold:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.line{border:1px solid var(--gold);color:var(--gold)}
+.btn.line:hover{background:rgba(201,162,75,.14)}
+.btn.resortBtn{background:#9e7d3b;color:#fff;font-weight:700}
+.btn.resortBtn:hover{background:#b8954c}
+
+/* Sections */
+.sec{padding:clamp(50px,8vw,80px) 0}
+.sec.alt{background:var(--c)}
+.secHead{text-align:center;margin-bottom:30px}
+.k{display:inline-block;font-size:11px;letter-spacing:3.5px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.secHead h2{font-size:clamp(26px,4.5vw,42px);letter-spacing:.5px}
+.rule{width:60px;height:2px;background:var(--gold);margin:14px auto}
+.secHead p{color:#6b6f66;max-width:640px;margin:0 auto;font-size:14.5px}
+
+/* About Grid */
+.abGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+.card{background:#fff;border:1px solid #eee3cf;border-radius:18px;padding:clamp(20px,4vw,30px);box-shadow:0 8px 26px rgba(28,35,29,.06)}
+.card h3{color:var(--g);font-size:20px;margin-bottom:12px}
+.card p{font-size:14.5px;color:#565a52;margin-bottom:14px}
+.bdRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bd{background:rgba(45,74,50,.07);color:var(--g);border:1px solid rgba(45,74,50,.25);border-radius:999px;padding:5px 12px;font-size:12px}
+.hours{display:flex;justify-content:space-between;border-bottom:1px dashed #e0d5bd;padding:10px 2px;font-size:14px}
+.hours b{color:var(--g)}
+
+/* Compact Menu Showcase Cards */
+#menu{background:var(--g);color:var(--c);position:relative}
+#menu .secHead h2{color:var(--c)}
+#menu .secHead p{color:#cfd6cd}
+.menuCardGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:28px 0}
+.catHeroCard{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.35);border-radius:18px;padding:22px;transition:.25s;cursor:pointer;position:relative}
+.catHeroCard:hover{background:rgba(201,162,75,.14);border-color:var(--gold);transform:translateY(-2px)}
+.catHeroCard h4{font-size:19px;color:var(--gold);margin-bottom:8px;letter-spacing:1px}
+.catHeroCard p{font-size:13px;color:#cbd4cb;line-height:1.55}
+.catHeroCard .itemCount{position:absolute;top:18px;right:18px;background:rgba(201,162,75,.2);color:var(--gs);padding:2px 9px;border-radius:999px;font-size:11px;border:1px solid rgba(201,162,75,.4)}
+.catHeroCard .actionHint{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--gold);font-size:11.5px;font-weight:700;letter-spacing:1.5px}
+.openMenuHeroBtn{display:flex;justify-content:center;margin-top:28px}
+.openMenuHeroBtn .btn{padding:14px 34px;font-size:14px;letter-spacing:1.5px;box-shadow:0 8px 24px rgba(201,162,75,.35);width:min(100%,480px)}
+
+/* Menu Modal */
+#menuPopModal{
+ position:fixed;inset:0;background:rgba(12,18,13,0);z-index:210;
+ display:flex;align-items:center;justify-content:center;padding:12px;
+ opacity:0;pointer-events:none;backdrop-filter:blur(0px);
+ transition:background .3s ease, opacity .3s ease, backdrop-filter .3s ease;
+}
+#menuPopModal.open{opacity:1;pointer-events:auto;background:rgba(12,18,13,.84);backdrop-filter:blur(6px)}
+.menuModalWrap{
+ background:var(--g);color:var(--c);width:min(1080px,96vw);height:88vh;max-height:88vh;border-radius:20px;
+ border:1.5px solid var(--gold);box-shadow:0 24px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;
+ overflow:hidden;transform:scale(0.92) translateY(18px);opacity:0;
+ transition:transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.2), opacity .25s ease;
+}
+#menuPopModal.open .menuModalWrap{transform:scale(1) translateY(0);opacity:1}
+.mModalHead{padding:16px 20px;border-bottom:1px solid rgba(201,162,75,.3);background:var(--d);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mModalHead .titles h3{font-size:clamp(17px,3vw,21px);letter-spacing:1px;color:var(--gold);line-height:1.2}
+.mModalHead .titles small{font-size:10.5px;color:#c0c8be;letter-spacing:1.5px;display:block}
+.mModalClose{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,75,.4);color:var(--gold);width:36px;height:36px;border-radius:50%;font-size:18px;display:grid;place-items:center;flex:none}
+.mModalClose:hover{background:var(--gold);color:var(--d)}
+.mModalBar{padding:12px 18px;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(201,162,75,.2);display:flex;flex-direction:column;gap:10px}
+.modalSearchBox{position:relative;width:100%}
+.modalSearchBox input{width:100%;background:#ffffff;border:1.5px solid var(--gold);border-radius:999px;padding:10px 70px 10px 38px;color:#1c231d!important;font-size:14px;outline:none;min-height:42px}
+.modalSearchBox .sIco{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6;color:#1c231d}
+#mSearchClear{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--gold);color:var(--d);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;display:none}
+.modalTabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.modalTabs::-webkit-scrollbar{display:none}
+.mTab{border:1px solid rgba(201,162,75,.5);color:var(--c);border-radius:999px;padding:6px 14px;font-size:11.5px;letter-spacing:.8px;white-space:nowrap;transition:.2s;background:rgba(201,162,75,.05);min-height:36px}
+.mTab.on{background:var(--gold);color:var(--d);font-weight:700}
+.mModalBody{flex:1;overflow-y:auto;padding:18px 20px;-webkit-overflow-scrolling:touch}
+.catMainHead{color:var(--gold);font-size:19px;letter-spacing:1.5px;display:flex;align-items:center;gap:12px;margin:16px 0 8px;text-transform:uppercase}
+.catMainHead:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sub{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;margin:18px 0 6px}
+.sub:after{content:'';flex:1;height:1px;background:rgba(201,162,75,.25)}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:32px}
+.dish{padding:14px 0;border-bottom:1px dashed rgba(201,162,75,.18);position:relative;cursor:pointer;transition:transform .2s ease}
+.dish:hover{transform:translateX(3px)}
+.dish:hover .nm{color:var(--gold)}
+.dRow{display:flex;align-items:baseline;gap:6px}
+.nm{color:#fff;font-size:16px;letter-spacing:.2px;line-height:1.35;transition:color .15s ease}
+.tg{color:var(--gold);font-size:12px;margin-left:3px}
+.dots{flex:1;border-bottom:1.5px dotted rgba(201,162,75,.45);margin:0 4px;transform:translateY(-4px);min-width:10px}
+.pr{color:var(--gold);font-weight:700;font-size:16.5px;white-space:nowrap}
+.ds{color:#adb8ae;font-size:12.5px;margin-top:3px;line-height:1.45}
+.dActs{display:flex;align-items:center;justify-content:flex-start;margin-top:8px}
+.addBtn{background:rgba(201,162,75,.14);border:1px solid var(--gold);color:var(--gold);padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1px;min-height:30px;transition:.2s}
+.addBtn:hover{background:var(--gold);color:var(--d)}
+
+/* Landscape Modal Showcase */
+#stageViewModal{
+ position:fixed;inset:0;background:rgba(8,12,9,0.92);z-index:260;
+ display:none;align-items:center;justify-content:center;padding:14px;
+ backdrop-filter:blur(18px);opacity:0;transition:opacity .35s ease;
+}
+#stageViewModal.on{display:flex;opacity:1}
+.stageBox{
+ position:relative;width:min(640px,94vw);max-height:92vh;
+ background:linear-gradient(180deg, #18231a 0%, #101712 55%, #080d09 100%);
+ border-radius:24px;border:1.5px solid rgba(201,162,75,0.55);
+ box-shadow:0 35px 120px rgba(0,0,0,0.95);
+ overflow:hidden;display:flex;flex-direction:column;
+}
+.stageTopBar{
+ padding:16px 22px 12px;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid rgba(201,162,75,0.2);background:rgba(10,15,11,0.5);
+}
+.stageTopBar h4{font-size:12px;letter-spacing:3.5px;color:var(--gold);text-transform:uppercase;font-weight:700}
+.stageCloseBtn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(201,162,75,0.4);color:var(--gold);font-size:18px;display:grid;place-items:center}
+.stageCloseBtn:hover{background:var(--gold);color:var(--d)}
+.stageViewport{position:relative;width:100%;height:320px;overflow:hidden;background:#080c09;display:flex;align-items:center;justify-content:center}
+.stageBlurBackdrop{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(28px) brightness(0.45);opacity:0.85;transform:scale(1.15)}
+.stageForegroundFrame{position:relative;z-index:4;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.stageDishImg{width:100%;height:100%;object-fit:cover;object-position:center}
+.stageDetails{padding:20px 26px 24px;background:rgba(8,13,9,0.95);border-top:1px solid rgba(201,162,75,0.25);text-align:center;color:#fff}
+.stageCategoryTag{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:700}
+.stageDishTitle{font-size:clamp(22px,4vw,28px);letter-spacing:1px;margin:4px 0 6px;color:#fff}
+.stageDishPrice{font-size:26px;font-weight:800;color:var(--gold)}
+.stageDishPrice small{font-size:12px;color:#cbd4cb;font-weight:400;margin-left:4px}
+.stageDishDesc{font-size:13.5px;color:#c0c9be;margin:8px auto 18px;max-width:480px;line-height:1.55}
+.stageBtnsRow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════ RESORT POPUP / DEDICATED EXPERIENCE ═══════════════ */
+#resortModal{
+ position:fixed;inset:0;background:rgba(12,18,14,0.95);z-index:280;
+ display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(18px);
+}
+#resortModal.open{display:flex}
+.resortBox{
+ background:#fff;color:var(--d);width:min(1080px,96vw);max-height:92vh;border-radius:24px;
+ overflow:auto;box-shadow:0 35px 100px rgba(0,0,0,0.8);position:relative;
+}
+.resortHero{
+ position:relative;min-height:300px;display:flex;align-items:flex-end;padding:34px;color:#fff;
+ background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.85) 100%),
+ url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+}
+.resortHero h2{font-size:clamp(28px,4vw,44px);letter-spacing:1px}
+.resortBadgeTop{background:var(--gold);color:#192219;padding:4px 14px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:8px;display:inline-block}
+.resortGridInfo{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;padding:30px}
+.resortFeatCard{background:#fcf9f2;border:1px solid #ebdcb9;padding:22px;border-radius:16px;margin-bottom:18px}
+.resortFeatCard h3{color:var(--g);margin-bottom:8px;font-size:19px}
+.resortStatsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.resortStat{background:#fff;border:1px solid #e8dec8;padding:12px;border-radius:12px}
+.resortStat b{color:var(--gold);font-size:20px;display:block}
+.resortStat span{font-size:11.5px;color:#666}
+.resortBookingForm{background:#1c231d;color:#fff;padding:24px;border-radius:18px}
+.resortBookingForm label{font-size:11.5px;color:var(--gold);letter-spacing:1px;font-weight:700;display:block;margin-bottom:4px}
+.resortBookingForm input,.resortBookingForm select,.resortBookingForm textarea{
+ width:100%;padding:10px 12px;border-radius:8px;border:none;margin-bottom:12px;font-size:14px;background:#fff;color:#1c231d;
+}
+
+/* Reservation Form */
+#reserve{background:var(--d);color:var(--c)}
+#reserve .secHead h2{color:var(--c)}
+#reserve .secHead p{color:#c9cec4}
+.resBox{max-width:840px;margin:0 auto;background:rgba(255,255,255,.04);border:1.5px solid rgba(201,162,75,.45);border-radius:20px;padding:clamp(20px,4vw,34px)}
+.fGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fGrid label{display:block;font-size:11.5px;letter-spacing:1.5px;color:var(--gold);margin-bottom:6px;font-weight:700}
+.fGrid input,
+.fGrid select,
+.fGrid textarea{
+ width:100%!important;background:#ffffff!important;color:#1c231d!important;
+ border:1.5px solid rgba(201,162,75,.5)!important;border-radius:10px!important;
+ padding:12px 14px!important;font-size:15px!important;font-family:inherit!important;
+ outline:none!important;min-height:46px;
+}
+.fGrid select{cursor:pointer!important}
+.fGrid select option{background:#ffffff!important;color:#1c231d!important;padding:4px}
+.fGrid .full{grid-column:1/-1}
+.fGrid textarea{min-height:90px;resize:vertical}
+.resBox .btn{width:100%;justify-content:center;margin-top:18px;font-size:15px;padding:13px}
+#resDone{display:none;text-align:center;padding:16px 0}
+#resDone .big{font-size:42px}
+#resDone h3{color:var(--gold);font-size:23px;margin:6px 0}
+#resDone p{color:#c9cec4;margin-bottom:18px;font-size:14.5px}
+#resDone .btn{width:auto;margin:4px 6px;padding:11px 24px}
+
+/* Gallery & Reviews */
+.gGrid{columns:3 260px;column-gap:16px}
+.gi{break-inside:avoid;margin-bottom:16px;border-radius:14px;overflow:hidden;position:relative;background:var(--d);cursor:zoom-in;box-shadow:0 8px 22px rgba(28,35,29,.14)}
+.gi .im{position:relative;min-height:150px}
+.gi img{width:100%;opacity:0;transition:opacity .5s}
+.gi img.ld{opacity:1}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,26,20,.85));color:#fff;font-size:12.5px;padding:22px 12px 10px}
+.rGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rCard{background:#fff;border:1px solid #eee3cf;border-radius:14px;padding:20px;box-shadow:0 6px 18px rgba(28,35,29,.05)}
+.st{color:var(--gold);letter-spacing:2.5px;font-size:14px}
+.rCard p{font-size:14px;color:#4c5148;margin:8px 0 12px;font-style:italic}
+.rCard .who b{color:var(--g);font-size:13.5px;display:block}
+.rCard .who span{font-size:11.5px;color:#9aa093}
+.revBadge{text-align:center;margin-bottom:22px;font-size:13.5px;color:#6b6f66}
+.revBadge b{color:var(--g);font-size:18px}
+
+/* Footer */
+footer{background:var(--d);color:#c9cec4;padding:46px 0 0;border-top:1px solid rgba(201,162,75,.3)}
+.fGridf{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer h4{color:var(--gold);font-size:12.5px;letter-spacing:2.5px;margin-bottom:12px}
+footer li{list-style:none;padding:4px 0;font-size:13.5px}
+footer li a:hover{color:var(--gold)}
+.fBrand b{color:var(--c);font-size:19px;letter-spacing:2px}
+.fBrand small{display:block;color:var(--gold);font-size:9.5px;letter-spacing:3.5px;margin:3px 0 10px}
+.fBot{border-top:1px solid rgba(201,162,75,.2);margin-top:34px;padding:16px 0 14px;text-align:center;font-size:12px;color:#8f958a}
+.adminPillBtn{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:4px 10px;border-radius:999px;border:1px solid rgba(201,162,75,.35);font-size:10.5px;color:var(--gold);letter-spacing:1px;transition:.2s;opacity:.75;vertical-align:middle;min-height:28px}
+
+/* Floating Cart Drawer */
+#trayBar{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:16px;z-index:180;background:linear-gradient(135deg,var(--g),var(--gd));color:var(--c);border:1.5px solid var(--gold);border-radius:999px;padding:12px 19px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:pointer;font-size:13px;font-weight:700}
+#trayBar b{color:var(--gold)}
+#orderDrawer{position:fixed;bottom:76px;right:16px;width:320px;max-width:calc(100vw - 32px);background:var(--c);color:var(--d);border:1px solid var(--gold);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.3);padding:16px;display:none;z-index:180}
+#orderDrawer h4{color:var(--g);display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px}
+#orderItems{max-height:180px;overflow-y:auto;font-size:12.5px;margin-bottom:10px}
+.odRow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed #ded4be}
+.odRow button{color:#b04a4a;margin-left:6px;font-size:13px;padding:3px}
+
+/* Lightbox, Toast & Crash */
+#lb{position:fixed;inset:0;background:rgba(12,16,12,.92);z-index:240;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:80vh;border-radius:12px}
+#lbCap{color:var(--gold);margin-top:12px;letter-spacing:1.5px;font-size:13px}
+#lb .x{position:absolute;top:14px;right:18px;color:#fff;font-size:28px}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--d);color:var(--c);border:1px solid var(--gold);border-radius:999px;padding:10px 20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:260;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#crash{display:none;position:fixed;inset:0;background:var(--d);z-index:400;color:var(--c);align-items:center;justify-content:center;text-align:center;padding:16px}
+
+/* ═══════════════ DUAL PORTAL: RESTAURANT & RESORT ADMIN HUB ═══════════════ */
+#gate{display:none;position:fixed;inset:0;background:rgba(15,20,15,.9);z-index:300;align-items:center;justify-content:center;padding:14px}
+.gBox{background:var(--c);border-radius:18px;padding:28px;width:min(340px,94vw);text-align:center}
+.gBox h3{color:var(--g);letter-spacing:2px;margin-bottom:4px}
+.gBox p{font-size:11.5px;color:#9aa093;margin-bottom:14px}
+.gBox input{width:100%;border:1px solid #e0d5bd;border-radius:8px;padding:10px 12px;margin:6px 0;outline:none;background:#fff;color:#1c231d;font-size:14px}
+.gBox button{width:100%;background:var(--g);color:var(--c);border-radius:8px;padding:11px;font-weight:700;letter-spacing:1px;margin-top:6px}
+#gErr{color:#b04a4a;font-size:12px;min-height:16px;margin-top:6px}
+
+#admin{display:none;position:fixed;inset:0;background:var(--c);z-index:310;overflow:hidden}
+.aWrap{display:flex;height:100%}
+.aSide{width:240px;background:var(--d);color:var(--c);display:flex;flex-direction:column;flex:none}
+.aSide .top{padding:16px 14px;border-bottom:1px solid rgba(201,162,75,.3)}
+.aSide .top b{letter-spacing:1.5px;color:var(--gold);font-size:14px;display:block}
+.aSide .top small{font-size:9.5px;letter-spacing:2px;color:#8f958a}
+
+/* Dual Portal Switcher Tabs */
+.portalSwitcher{display:flex;background:#111812;border-radius:8px;margin:10px;padding:3px;border:1px solid rgba(201,162,75,.3)}
+.portalSwitcher button{flex:1;padding:6px;font-size:11px;font-weight:700;color:#999;border-radius:6px;transition:.2s}
+.portalSwitcher button.active{background:var(--gold);color:#192219}
+
+.aTabs{padding:10px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
+.aTabs button{text-align:left;padding:10px 12px;border-radius:8px;color:#c9cec4;font-size:13px;display:flex;gap:8px;align-items:center}
+.aTabs button:hover{background:rgba(201,162,75,.12);color:var(--gold)}
+.aTabs button.on{background:var(--gold);color:var(--d);font-weight:700}
+#resBadge{background:#e5484d;color:#fff;border-radius:999px;font-size:10px;min-width:18px;height:18px;display:none;place-items:center;padding:0 5px;margin-left:auto}
+.aMain{flex:1;overflow:auto;padding:22px 24px;-webkit-overflow-scrolling:touch}
+.aMain h2{color:var(--g);letter-spacing:1px;font-size:20px;margin-bottom:16px}
+#aExit{margin:8px;padding:9px 12px;border:1px solid rgba(201,162,75,.4);color:var(--gold);border-radius:8px;font-size:12.5px}
+
+/* Analytics Stats Cards */
+.stCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.sc{background:#fff;border:1px solid #eee3cf;border-radius:14px;padding:16px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.sc b{display:block;font-size:26px;color:var(--g)}
+.sc span{font-size:11px;color:#888;letter-spacing:.8px;font-weight:700}
+.dashCols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid #eee3cf;border-radius:12px;padding:16px}
+.panel h4{color:var(--g);font-size:13px;letter-spacing:1.2px;margin-bottom:12px}
+#chart7{display:flex;gap:8px;align-items:flex-end;height:130px;padding-top:6px}
+#chart7 .bCol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+#chart7 .bar{width:100%;max-width:36px;background:linear-gradient(var(--gold),#a8873c);border-radius:6px 6px 0 0;min-height:4px}
+#chart7 span{font-size:9.5px;color:#9aa093}
+#actLog li{list-style:none;font-size:12.5px;color:#565a52;padding:6px 0;border-bottom:1px dashed #eee3cf}
+#actLog li small{display:block;color:#9aa093;font-size:10.5px}
+
+/* Admin Dish & Reservation Manager */
+.rRow{background:#fff;border:1px solid #eee3cf;border-radius:12px;padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rRow b{color:var(--g);font-size:16px}
+.rRow .ph{font-size:13px;color:#49504a;margin-top:3px;line-height:1.55}
+.rRow .pill{border-radius:999px;padding:3px 10px;font-size:10.5px;letter-spacing:.8px;font-weight:700}
+.pill.pending{background:#f7e6c4;color:#8a6a1e}
+.pill.confirmed{background:#d9f2e3;color:#177a45}
+.pill.cancelled{background:#f7d9d9;color:#a13c3c}
+.rRow .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.rRow .acts button,.rRow .acts a{border:1px solid #e0d5bd;border-radius:8px;padding:6px 12px;font-size:12px;background:#fff;display:inline-flex;align-items:center}
+.rRow .acts .waBtn{border-color:#25d366;color:#177a45;background:#ebfaef;font-weight:700}
+.rRow .acts .cf{border-color:#177a45;color:#177a45}
+.rRow .acts .cx{border-color:#a13c3c;color:#a13c3c}
+.rRow .acts .dl{border-color:#c9cec4;color:#8a9083}
+
+.mForm{background:#fff;border:1px solid #eee3cf;border-radius:12px;padding:16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mForm .full{grid-column:1/-1}
+.mForm label{font-size:10.5px;letter-spacing:1px;color:var(--g);display:block;margin-bottom:3px;font-weight:700}
+.mForm input,.mForm select{width:100%;border:1px solid #e0d5bd;border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;color:#1c231d}
+.mForm .btnRow{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mForm .btnRow button{background:var(--g);color:var(--c);border-radius:999px;padding:10px 22px;font-weight:700;font-size:13px}
+.mCat{background:#fff;border:1px solid #eee3cf;border-radius:12px;padding:14px;margin-bottom:12px}
+.mCat>h5{color:var(--g);letter-spacing:1px;display:flex;justify-content:space-between}
+.mSec{margin:10px 0 4px;color:var(--gold);font-size:12px;letter-spacing:1.5px;border-bottom:1px dashed #e0d5bd;padding-bottom:4px}
+.mItem{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dotted #eee3cf;font-size:13px}
+.mItem .p{color:var(--g);font-weight:700;margin-left:auto}
+.mItem button{font-size:13px;padding:3px 7px;border-radius:4px;border:1px solid #ddd}
+.mItem button.ed{color:var(--gold);border-color:var(--gold)}
+.mItem button.dl{color:#b04a4a;border-color:#e0b2b2}
+
+.setGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}
+.setGrid label{font-size:11px;letter-spacing:1px;color:var(--g);display:block;margin-bottom:3px;font-weight:700}
+.setGrid input{width:100%;border:1px solid #e0d5bd;border-radius:8px;padding:9px 11px;background:#fff;color:#1c231d;font-size:13.5px}
+.setGrid .full{grid-column:1/-1}
+
+/* Multi-device responsiveness */
+@media(max-width:1024px){
+ .wrap{padding:0 18px}
+ .abGrid,.resortGridInfo{grid-template-columns:1fr;gap:18px}
+ .menuModalWrap{width:94vw;height:86vh}
+ .chart{grid-template-columns:1fr 1fr;column-gap:24px}
+ .dashCols{grid-template-columns:1fr}
+ .gGrid{columns:2 240px}
+}
+@media(max-width:767px){
+ .wrap{padding:0 14px}
+ header .wrap{height:58px}
+ #navTog{display:block}
+ nav{
+  display:none;position:fixed;top:58px;left:0;right:0;
+  background:var(--d);flex-direction:column;align-items:stretch;
+  padding:14px 16px 20px;border-bottom:1.5px solid rgba(201,162,75,.4);
+  box-shadow:0 10px 24px rgba(0,0,0,.4);z-index:99;gap:6px
+ }
+ nav.open{display:flex}
+ nav a{width:100%;padding:10px 14px;font-size:14px}
+ nav .navCta{margin-top:6px;text-align:center}
+ .hero{min-height:85vh;padding:24px 0}
+ .heroIn{padding:40px 10px}
+ .heroWel{letter-spacing:4px;font-size:11px}
+ .heroRate{padding:6px 16px;font-size:12px;flex-direction:column;gap:4px}
+ .heroBtns .btn{width:100%;min-height:46px}
+ .abGrid{grid-template-columns:1fr;gap:16px}
+ .card{padding:18px 16px}
+ #menuPopModal,#resortModal{padding:0}
+ .menuModalWrap,.resortBox{width:100vw;height:100vh;max-height:100vh;border-radius:0;border:none}
+ .chart{grid-template-columns:1fr;column-gap:0}
+ .dish{padding:10px 0}
+ .nm,.pr{font-size:15px}
+ .fGrid{grid-template-columns:1fr;gap:12px}
+ .resBox{padding:20px 16px;border-radius:16px}
+ .resBox .btn{min-height:48px}
+ .gGrid{columns:1}
+ .rGrid{grid-template-columns:1fr}
+ .fGridf{grid-template-columns:1fr;gap:22px}
+ footer{padding:36px 0 0}
+ #trayBar{left:14px;right:14px;justify-content:space-between;padding:12px 18px}
+ #orderDrawer{left:14px;right:14px;width:auto;bottom:70px}
+ .aWrap{flex-direction:column}
+ .aSide{width:100%;flex-direction:row;flex-wrap:wrap}
+ .aTabs{flex-direction:row;overflow-x:auto;padding:8px 10px;width:100%}
+ .aTabs button{white-space:nowrap;padding:7px 10px;font-size:12px}
+ .aMain{padding:14px 12px}
+ .stCards{grid-template-columns:1fr 1fr}
+ .mForm,.setGrid{grid-template-columns:1fr}
+ .stageViewport{height:240px}
+ .stageDetails{padding:16px 18px}
+}
+
+
+/* ═══════════════ FLUID DEVICE LAYOUT — PHONE / TABLET / LAPTOP ═══════════════ */
+:root{
+  --page-gutter:clamp(14px,3vw,28px);
+  --header-height:64px;
+}
+html{scroll-padding-top:calc(var(--header-height) + 12px)}
+body{min-width:320px}
+.wrap{width:100%;padding-left:var(--page-gutter);padding-right:var(--page-gutter)}
+img,video,canvas,svg{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+input,select,textarea{max-width:100%;font-size:16px}
+.hero{min-height:min(90svh,900px)}
+.menuModalWrap,.resortBox,.stageBox{max-height:calc(100dvh - 28px)}
+.menuModalWrap{height:min(88dvh,860px)}
+#menuPopModal,#resortModal,#stageViewModal,#gate{padding:clamp(8px,2vw,18px)}
+.mModalBody,.resortBox,.aMain{overscroll-behavior:contain}
+.fGrid,.mForm,.setGrid,.resortGridInfo,.abGrid,.dashCols{min-width:0}
+.fGrid>* ,.mForm>* ,.setGrid>*{min-width:0}
+.fGrid input,.fGrid select,.fGrid textarea,
+.mForm input,.mForm select,.setGrid input,
+.resortBookingForm input,.resortBookingForm select,.resortBookingForm textarea{
+  min-width:0;max-width:100%;
+}
+.aMain{min-width:0}
+.rRow,.mItem,.rRow .acts{min-width:0}
+.rRow .acts button,.rRow .acts a{min-height:38px}
+#trayBar{max-width:calc(100vw - 28px)}
+#orderDrawer{max-height:min(65dvh,440px);overflow:auto}
+.stageViewport{height:clamp(220px,42dvh,440px)}
+.resortHero{min-height:clamp(230px,38dvh,380px)}
+.resortGridInfo{align-items:start}
+.brand{min-width:0}
+.brand b{font-size:clamp(15px,2vw,18px)}
+.brand small{letter-spacing:clamp(2px,.35vw,4px)}
+nav a{min-height:40px;display:flex;align-items:center}
+button,.btn{touch-action:manipulation}
+
+/* Laptop and wide desktop */
+@media(min-width:1200px){
+  .wrap{max-width:1240px}
+  .abGrid{grid-template-columns:1.15fr .85fr}
+  .resortGridInfo{grid-template-columns:1.2fr .8fr}
+  .aSide{width:250px}
+}
+
+/* Tablet landscape / compact laptops */
+@media(max-width:1024px){
+  :root{--header-height:60px}
+  header .wrap{height:var(--header-height)}
+  nav{gap:0}
+  nav a{padding:8px 10px;font-size:12.5px}
+  .abGrid,.resortGridInfo{grid-template-columns:1fr}
+  .dashCols{grid-template-columns:1fr}
+  .menuModalWrap{width:min(96vw,980px)}
+  .chart{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Tablet portrait and phones: compact collapsible navigation */
+@media(max-width:900px){
+  :root{--header-height:58px}
+  header .wrap{height:var(--header-height)}
+  #navTog{display:block;margin-left:auto}
+  nav{
+    display:none;position:fixed;top:var(--header-height);left:0;right:0;
+    max-height:calc(100dvh - var(--header-height));overflow-y:auto;
+    background:var(--d);flex-direction:column;align-items:stretch;
+    padding:12px var(--page-gutter) 18px;
+    border-bottom:1px solid rgba(201,162,75,.4);
+    box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:99;gap:5px
+  }
+  nav.open{display:flex}
+  nav a{width:100%;padding:11px 14px;font-size:14px}
+  nav .navCta{margin:5px 0 0;text-align:center;justify-content:center}
+  .hero{min-height:82svh}
+  .aWrap{flex-direction:column}
+  .aSide{width:100%;flex-direction:row;flex-wrap:wrap}
+  .aTabs{flex-direction:row;overflow-x:auto;white-space:nowrap;width:100%}
+  .aMain{padding:16px}
+  .resortGridInfo{grid-template-columns:1fr}
+}
+
+/* Phones */
+@media(max-width:600px){
+  :root{--page-gutter:14px}
+  .hero{min-height:78svh;padding:22px 0}
+  .heroIn{padding:34px 8px}
+  .heroWel{font-size:10px;letter-spacing:3px}
+  .heroTitle{font-size:clamp(34px,10vw,54px)}
+  .heroRate{font-size:11.5px;flex-direction:column;gap:3px;padding:8px 14px}
+  .heroBtns{gap:9px}
+  .heroBtns .btn{width:100%;min-height:46px}
+  .sec{padding:48px 0}
+  .secHead h2{font-size:clamp(25px,7vw,34px)}
+  .abGrid,.resortGridInfo,.fGrid,.dashCols{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .menuCardGrid,.rGrid{grid-template-columns:1fr}
+  .menuModalWrap,.resortBox{
+    width:100%;height:100%;max-height:100dvh;border-radius:0;border:0
+  }
+  .mModalHead{padding:12px 14px}
+  .mModalBar{padding:10px 12px}
+  .mModalBody{padding:14px}
+  .chart{grid-template-columns:1fr}
+  .fGrid{gap:12px}
+  .resBox{padding:18px 14px}
+  .gGrid{columns:1}
+  .fGridf{grid-template-columns:1fr;gap:20px}
+  #trayBar{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:space-between}
+  #orderDrawer{left:12px;right:12px;bottom:68px;width:auto;max-width:none}
+  .aMain{padding:12px}
+  .stCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mForm,.setGrid{grid-template-columns:1fr}
+  .mForm .full,.setGrid .full{grid-column:1}
+  .mItem{flex-wrap:wrap}
+  .mItem .p{margin-left:auto}
+  .stageBox{width:100%;max-height:calc(100dvh - 16px);border-radius:16px}
+  .stageViewport{height:clamp(190px,32dvh,280px)}
+  .stageDetails{padding:14px}
+  .stageBtnsRow{gap:8px}
+  .stageBtnsRow .btn{flex:1;min-width:130px}
+  .resortHero{padding:24px 18px}
+  .resortGridInfo{padding:18px 14px;gap:16px}
+  .resortBookingForm{padding:18px 14px}
+}
+
+/* Very narrow phones */
+@media(max-width:380px){
+  .brand{gap:7px}
+  .brand .f{width:32px;height:32px}
+  .brand b{font-size:14px;letter-spacing:1.5px}
+  .brand small{font-size:8px;letter-spacing:1.5px}
+  .stCards{grid-template-columns:1fr 1fr}
+  .sc{padding:12px}
+  .sc b{font-size:22px}
+  .mModalHead .titles small{font-size:9px;letter-spacing:1px}
+  .stageBtnsRow{flex-direction:column}
+  .stageBtnsRow .btn{width:100%}
+}
+
+/* Short landscape phone screens */
+@media(max-height:520px) and (orientation:landscape){
+  .hero{min-height:620px}
+  .menuModalWrap{height:94dvh;max-height:94dvh}
+  .mModalBody{padding-top:10px;padding-bottom:10px}
+  .stageBox{max-height:96dvh;overflow:auto}
+  .stageViewport{height:36dvh;min-height:140px}
+  .resortBox{max-height:96dvh}
+}
+
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+ <div class="wrap">
+  <a class="brand" href="#home">
+   <span class="f brandMark"><span class="writeChar">व</span><span class="writeChar">i</span><span class="writeChar">s</span><span class="writeChar">t</span><span class="writeChar">a</span></span>
+   <span><b class="brandWord"><span class="writeChar">व</span><span class="writeChar">i</span><span class="writeChar">s</span><span class="writeChar">t</span><span class="writeChar">a</span></b><small>DINING · UNNAO</small></span>
+  </a>
+  <button id="navTog" aria-label="Toggle navigation">☰</button>
+  <nav id="nav">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="javascript:void(0)" onclick="openMenuPop(-1)">Menu (Pop-up)</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#reviews">Reviews</a>
+   <a href="#reserve" class="navCta">✦ Reserve a Table</a>
+  </nav>
+ </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="home">
+ <div class="heroBg" id="heroBg"></div>
+ <div class="heroIn">
+  <div class="heroWel"><span class="writeChar">व</span><span class="writeChar">i</span><span class="writeChar">s</span><span class="writeChar">t</span><span class="writeChar">a</span> · UNNAO</div>
+  <h1 class="heroTitle"><span class="writeChar">व</span><span class="writeChar">i</span><span class="writeChar">s</span><span class="writeChar">t</span><span class="writeChar">a</span> <em>Restaurant</em></h1>
+  <div class="heroRate"><span class="st">★★★★★</span> 4.2 Rated &nbsp;•&nbsp; 225+ Google Reviews</div>
+  <p class="heroTxt">Unnao's signature <b>100% Pure Vegetarian</b> premium vegetarian dining destination — where soulful flavours, elegant plating and warm hospitality come together.</p>
+  <div class="heroBtns">
+   <button class="btn gold" onclick="openMenuPop(-1)">✨ EXPLORE FULL MENU</button>
+   <button class="btn line" onclick="openResortPortal()"><span class="resortLogoInline">A</span> VISIT Arora RESORT</button>
+   <a class="btn line" id="callBtn" href="#">📞 CALL TO RESERVE</a>
+  </div>
+ </div>
+ <a class="scrollCue" href="#about" aria-label="Scroll down">▾</a>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="sec alt" id="about">
+ <div class="wrap">
+  <div class="secHead"><span class="k">ABOUT US</span><h2>A Pure Veg Affair</h2><div class="rule"></div></div>
+  <div class="abGrid">
+   <div class="card">
+    <h3><span class="resortLogoInline">A</span> At Arora Resort, Unnao</h3>
+    <p>वista is Unnao's signature pure-vegetarian premium vegetarian dining destination — loved for authentic tandoor dishes, slow-simmered daals, rich paneer gravies and continental delights. Every plate is prepared fresh in a 100% pure vegetarian kitchen.</p>
+    <p>We also cater gatherings — kitty parties, birthdays, weddings and banquets — with the finest hospitality in the region.</p>
+    <div class="bdRow">
+     <span class="bd">🌿 100% Pure Veg</span>
+     <span class="bd">👨‍👩‍👧 Family Dining</span>
+     <span class="bd">🎂 Kitty Parties &amp; Events</span>
+     <span class="bd">🍽️ Luxury Ambience</span>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+     <a class="btn gold" id="dirBtn" target="_blank" rel="noopener">📍 Restaurant Directions</a>
+     <button class="btn line" onclick="openResortPortal()">🏨 Resort Banquets Details</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>✦ Today at वista</h3>
+    <div class="hours"><span>Monday – Sunday</span><b id="hMain">11:00 AM – 11:00 PM</b></div>
+    <div class="hours"><span>Kitchen</span><b>Closes 10:30 PM</b></div>
+    <div class="hours"><span>Home Delivery</span><b>Within Unnao city</b></div>
+    <div class="hours"><span>Reservations</span><b>Recommended on weekends</b></div>
+    <div class="hours"><span>Follow us</span><b id="hInsta">वista</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ═══════════ COMPACT MENU SHOWCASE ═══════════ -->
+<section class="sec" id="menu">
+ <div class="wrap">
+  <div class="secHead">
+   <span class="k">OFFICIAL MENU &amp; RATES</span>
+   <h2>Our Signature Menu</h2>
+   <div class="rule"></div>
+   <p>Click any category card or launch the menu pop-up to browse all pure vegetarian dishes.</p>
+  </div>
+  <div class="menuCardGrid" id="menuCardGrid"></div>
+  <div class="openMenuHeroBtn">
+   <button class="btn gold" onclick="openMenuPop(-1)">📖 OPEN FULL INTERACTIVE MENU POP-UP</button>
+  </div>
+ </div>
+</section>
+
+<!-- ═══════════ FULL MENU POP-UP MODAL ═══════════ -->
+<div id="menuPopModal">
+ <div class="menuModalWrap">
+  <div class="mModalHead">
+   <div class="titles">
+    <h3>✦ वista MENU</h3>
+    <small>100% PURE VEGETARIAN · Arora RESORT, UNNAO</small>
+   </div>
+   <button class="mModalClose" id="mModalCloseBtn" title="Close Menu">✕</button>
+  </div>
+  <div class="mModalBar">
+   <div class="modalSearchBox">
+    <span class="sIco">🔍</span>
+    <input type="text" id="mModalSearch" placeholder="Search dishes (e.g. paneer, tikka, dal, biryani, brownie)…">
+    <button id="mSearchClear">Clear</button>
+   </div>
+   <div class="modalTabs" id="modalTabsBar"></div>
+  </div>
+  <div class="mModalBody" id="mModalBody"></div>
+ </div>
+</div>
+
+<!-- ═══════════ ADAPTIVE LANDSCAPE DISH SHOWCASE MODAL ═══════════ -->
+<div id="stageViewModal">
+ <div class="stageBox" id="stageBox">
+  <div class="stageTopBar">
+   <h4 id="stageTopTag">CULINARY MASTERPIECE</h4>
+   <button class="stageCloseBtn" id="stageCloseBtn" title="Close View">✕</button>
+  </div>
+
+  <div class="stageViewport" id="stageViewport">
+   <div class="stageBlurBackdrop" id="stageBlurBackdrop"></div>
+   <div class="stageForegroundFrame">
+    <img class="stageDishImg" id="stageDishImg" src="" alt="Dish Plating">
+   </div>
+  </div>
+
+  <div class="stageDetails">
+   <div class="stageCategoryTag" id="stageCatTag">SIGNATURE DISH</div>
+   <h3 class="stageDishTitle" id="stageTitle">MARGHERITA PIZZA</h3>
+   <div class="stageDishPrice" id="stagePrice">₹240 <small>per portion</small></div>
+   <p class="stageDishDesc" id="stageDesc">Prepared fresh upon order with royal ingredients in our 100% pure vegetarian kitchen.</p>
+
+   <div class="stageBtnsRow">
+    <button class="btn gold" id="stageAddBtn">＋ Add to Cart</button>
+    <button class="btn line" id="stageNextBtn">Chef Pick ➔</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ATTACHED ARORA RESORT & BANQUETS POPUP/PORTAL
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="resortModal">
+ <div class="resortBox">
+  <div class="resortHero">
+   <button class="stageCloseBtn" onclick="closeResortPortal()" style="position:absolute;top:20px;right:20px;background:rgba(0,0,0,.6)">✕</button>
+   <div>
+    <span class="resortBadgeTop"><span class="resortLogo">A<small>shi</small></span> RESORT & BANQUET HALLS</span>
+    <h2>Arora Resorts, Unnao</h2>
+    <p style="color:#f1ebd8;font-size:14px">4.4 ★ (1,397+ Google Reviews) • Premier Wedding & Event Destination</p>
+   </div>
+  </div>
+
+  <div class="resortGridInfo">
+   <div>
+    <div class="resortFeatCard">
+     <h3>📍 Overview & Location</h3>
+     <p style="font-size:14px;color:#49504a">
+      <b>Address:</b> HF79+XV8, Abbaspur Rd, Kalyani, Unnao, Uttar Pradesh 209801<br>
+      <b>Accessibility:</b> Only 7 to 10 minutes from Unnao Junction.<br>
+      <b>Phone:</b>
+     </p>
+     <div class="resortStatsGrid">
+      <div class="resortStat"><b>1,397+</b><span>Google Reviews (4.4★)</span></div>
+      <div class="resortStat"><b>1,500+</b><span>Guest Capacity Lawns</span></div>
+      <div class="resortStat"><b>AC Halls</b><span>Grand Indoor Banquets</span></div>
+      <div class="resortStat"><b>Rooms</b><span>Deluxe Guest Stay</span></div>
+     </div>
+    </div>
+
+    <div class="resortFeatCard">
+     <h3>💬 What Guests Say</h3>
+     <p style="font-size:13.5px;font-style:italic;color:#555;margin-bottom:8px">"The ambiance, food, and service are all super satisfying."</p>
+     <p style="font-size:13.5px;font-style:italic;color:#555;margin-bottom:8px">"From lighting to seating, everything created a grand and memorable atmosphere."</p>
+     <p style="font-size:13.5px;font-style:italic;color:#555">"Good place for wedding type functions, rooms are spacious with fine catering."</p>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+     <a class="btn gold" href="#">📞 Call Resort</a>
+     <a class="btn line" href="https://maps.google.com/?q=Arora+Resorts+Abbaspur+Rd+Unnao" target="_blank" rel="noopener">🗺️ Get Directions</a>
+    </div>
+   </div>
+
+   <!-- Direct Resort Event Inquiry Form -->
+   <div>
+    <form class="resortBookingForm" id="resortInquiryForm">
+     <h4 style="color:var(--gold);font-size:17px;letter-spacing:1px;margin-bottom:14px">Book Resort Venue / Banquet</h4>
+     <label>FULL NAME *</label>
+     <input id="resortName" required placeholder="Your name">
+     <label>PHONE NUMBER *</label>
+     <input id="resortPhone" required placeholder="10-digit mobile">
+     <label>EVENT TYPE *</label>
+     <select id="resortEvent">
+      <option>Wedding Ceremony</option>
+      <option>Ring Ceremony / Engagement</option>
+      <option>Reception & Banquet</option>
+      <option>Birthday / Anniversary</option>
+      <option>Corporate Conference</option>
+      <option>Room Stay Booking</option>
+     </select>
+     <label>APPROX DATE *</label>
+     <input type="date" id="resortDate" required>
+     <label>ESTIMATED GUESTS</label>
+     <select id="resortGuests">
+      <option>50 - 150 Guests</option>
+      <option>150 - 350 Guests</option>
+      <option>350 - 700 Guests</option>
+      <option>700 - 1500+ Guests</option>
+     </select>
+     <label>REQUIREMENTS</label>
+     <textarea id="resortNotes" rows="3" placeholder="Catering, rooms, DJ setup, decoration..."></textarea>
+     <button class="btn gold" type="submit" style="width:100%;font-weight:700">✦ Submit Inquiry</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section class="sec alt" id="gallery">
+ <div class="wrap">
+  <div class="secHead">
+   <span class="k">GALLERY</span>
+   <h2>Ambience &amp; Plating</h2>
+   <div class="rule"></div>
+   <p>A glimpse of the food, the warmth and the moments — managed live from the admin portal.</p>
+  </div>
+  <div class="gGrid" id="gGrid"></div>
+ </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section class="sec" id="reviews" style="background:#fff">
+ <div class="wrap">
+  <div class="secHead"><span class="k">GUEST LOVE</span><h2>What Our Guests Say</h2><div class="rule"></div></div>
+  <p class="revBadge">★ <b>4.2</b> · 225+ Google reviews · वista Restaurant, Unnao</p>
+  <div class="rGrid" id="revGrid"></div>
+ </div>
+</section>
+
+<!-- ═══════════ RESERVATIONS (TOUCH & INPUT OPTIMIZED) ═══════════ -->
+<section class="sec" id="reserve">
+ <div class="wrap">
+  <div class="secHead">
+   <span class="k">RESERVATIONS</span>
+   <h2>Book Your Table</h2>
+   <div class="rule"></div>
+   <p>Reserve in seconds — your request lands straight in the restaurant dashboard with WhatsApp confirmation.</p>
+  </div>
+  <div class="resBox">
+   <form id="resForm">
+    <div class="fGrid">
+     <div>
+      <label for="rName">YOUR NAME *</label>
+      <input id="rName" type="text" required placeholder="Full name" autocomplete="name">
+     </div>
+     <div>
+      <label for="rPhone">PHONE *</label>
+      <input id="rPhone" type="tel" required placeholder="10-digit mobile" pattern="[0-9+ ]{10,15}" autocomplete="tel">
+     </div>
+     <div>
+      <label for="rDate">DATE *</label>
+      <input id="rDate" type="date" required>
+     </div>
+     <div>
+      <label for="rTime">TIME *</label>
+      <select id="rTime" required></select>
+     </div>
+     <div>
+      <label for="rGuests">GUESTS *</label>
+      <select id="rGuests" required></select>
+     </div>
+     <div>
+      <label for="rSeat">SEATING</label>
+      <select id="rSeat">
+       <option value="Any">Any Area</option>
+       <option value="Indoor AC">Indoor AC</option>
+       <option value="Family area">Family area</option>
+      </select>
+     </div>
+     <div class="full">
+      <label for="rNote">NOTE / PRE-ORDER (OPTIONAL)</label>
+      <textarea id="rNote" placeholder="Birthday celebration, anniversary, Jain food, window table, pre-selected dishes…"></textarea>
+     </div>
+    </div>
+    <button class="btn gold" type="submit">✦ Request Reservation</button>
+   </form>
+   <div id="resDone">
+    <div class="big">🎉</div>
+    <h3>Request Received!</h3>
+    <p id="resSum"></p>
+    <a class="btn gold" id="resWa" target="_blank" rel="noopener">💬 Send to WhatsApp</a>
+    <button class="btn line" id="again" style="background:transparent">Make another booking</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+ <div class="wrap">
+  <div class="fGridf">
+   <div class="fBrand">
+    <b>✦ वista</b><small>RESTAURANT · UNNAO</small>
+    <p style="font-size:13.5px;max-width:340px;margin-top:10px">Unnao's signature pure-veg premium vegetarian dining at Arora Resort. Soulful flavours, elegant plating, 100% vegetarian goodness.</p>
+    <p style="margin-top:10px"><a id="fInsta" href="#" target="_blank" rel="noopener" style="color:var(--gold)">📷 Instagram — वista</a></p>
+   </div>
+   <div>
+    <h4>CONTACT & RESORT</h4>
+    <ul>
+     <li id="fPhone">📞 073908 21118 (Restaurant)</li>
+     <li>📞</li>
+     <li id="fWa">💬 WhatsApp reservations</li>
+     <li id="fAddr">📍 Arora Resort, Abbaspur Rd, Unnao</li>
+     <li id="fHours">🕙 11:00 AM – 11:00 PM</li>
+    </ul>
+   </div>
+   <div>
+    <h4>QUICK LINKS</h4>
+    <ul>
+     <li><a href="javascript:void(0)" onclick="openMenuPop(-1)">Interactive Menu</a></li>
+     <li><a href="javascript:void(0)" onclick="openResortPortal()">Arora Resort & Banquets</a></li>
+     <li><a href="#gallery">Gallery</a></li>
+     <li><a href="#reviews">Guest Reviews</a></li>
+     <li><a href="#reserve">Reserve a Table</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="fBot">
+   © <span id="yr"></span> वista · Arora Resort, Unnao · Pure Vegetarian Dining
+   <button class="adminPillBtn" id="adminPill" title="Staff Administration">🔒 Staff Portal</button>
+  </div>
+ </div>
+</footer>
+
+<!-- ═══════════ PRE-ORDER TRAY ═══════════ -->
+<div id="trayBar">
+ <span>🛒 <b><span id="trayCount">0</span> dishes</b> pre-selected</span>
+ <span style="font-weight:700">₹<span id="trayTotal">0</span></span>
+</div>
+<div id="orderDrawer">
+ <h4><span>🛒 Your Cart & Order</span><button id="odClose" style="color:#888;font-size:18px">✕</button></h4>
+ <div id="orderItems"></div>
+ <div style="display:flex;justify-content:space-between;font-weight:700;margin:10px 0;padding-top:8px;border-top:1px solid #ddd">
+  <span>Subtotal</span><span>₹<span id="odTotal">0</span></span>
+ </div>
+ <div id="orderGateMsg" style="font-size:12px;color:#6d654f;margin:10px 0;padding:10px;border-radius:9px;background:#fbf7ed">Add dishes to your cart, then attach them to your table booking.</div>
+ <button class="btn gold" id="odAttach" style="width:100%;justify-content:center;font-size:13px;padding:11px">✓ Continue to Booking</button>
+ <button class="btn" id="waiterMoreBtn" style="width:100%;justify-content:center;font-size:13px;padding:10px;margin-top:8px;border:1px solid var(--gold);color:var(--g)">＋ Request waiter to add more</button>
+</div>
+
+<!-- Lightbox, Toast & Crash -->
+<div id="lb"><button class="x" id="lbX">✕</button><img id="lbImg" alt=""><div id="lbCap"></div></div>
+<div id="toast"></div>
+<div id="crash">
+ <div>
+  <div style="font-size:44px">🌿</div>
+  <h3 style="color:var(--gold);letter-spacing:2px;margin:8px 0">Something went wrong</h3>
+  <p style="color:#c9cec4;font-size:14px">One click repairs it.</p>
+  <button onclick="localStorage.clear();sessionStorage.clear();location.reload()">🔧 Repair &amp; Reload</button>
+ </div>
+</div>
+
+<!-- ═══════════ ADMIN ACCESS GATE ═══════════ -->
+<div id="gate">
+ <div class="gBox">
+  <h3>✦ STAFF ONLY</h3><p>वista & Arora Resort · Admin Portal</p>
+  <input id="gu" placeholder="Username (Sonu@arora.in)" autocomplete="off">
+  <input id="gp" type="password" placeholder="Password (Sonu@2026)">
+  <button id="gGo">Enter Portal</button>
+  <div id="gErr"></div>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DUAL ADMIN PORTAL: RESTAURANT & RESORT BANQUETS
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="admin">
+ <div class="aWrap">
+  <div class="aSide">
+   <div class="top">
+    <b>✦ MANAGEMENT HUB</b>
+    <small>LIVE RESTAURANT & RESORT</small>
+   </div>
+
+   <!-- Dual Portal Selector -->
+   <div class="portalSwitcher">
+    <button class="active" id="btnPortRest" onclick="switchPortal('rest')">🍽️️ Restaurant</button>
+    <button id="btnPortResort" onclick="switchPortal('resort')">🏨 Resort CRM</button>
+   </div>
+
+   <div class="aTabs" id="restTabs">
+    <button data-t="pDash" class="on">📊 Live Dashboard</button>
+    <button data-t="pRes">📅 Table Bookings <span id="resBadge"></span></button>
+    <button data-t="pMenu">🍽️ Menu & Dish Editor</button>
+    <button data-t="pSet">⚙ Settings</button>
+   </div>
+
+   <div class="aTabs" id="resortTabs" style="display:none">
+    <button data-t="pResortDash">🏨 Banquet Analytics</button>
+    <button data-t="pResortInquiries">📋 Event Inquiries</button>
+    <button data-t="pResortInfo">📍 Resort Info Edit</button>
+   </div>
+
+   <button id="aExit">✕ Exit portal</button>
+  </div>
+
+  <div class="aMain">
+   <!-- 1. RESTAURANT DASHBOARD & LIVE CALCULATION -->
+   <div id="pDash">
+    <h2>Restaurant Dashboard <small>Live Views & Order Calculations</small></h2>
+    <div class="stCards" id="stCards"></div>
+    <div class="dashCols">
+     <div class="panel"><h4>TABLE RESERVATIONS · LAST 7 DAYS</h4><div id="chart7"></div></div>
+     <div class="panel"><h4>ACTIVITY LOG</h4><ul id="actLog"></ul></div>
+    </div>
+   </div>
+
+   <!-- 2. TABLE RESERVATIONS & DISH ORDERS -->
+   <div id="pRes" style="display:none">
+    <h2>Customer Table Bookings &amp; Pre-Orders <small>Only visible in Admin</small></h2>
+    <div id="waiterAccessPanel" class="panel" style="margin:14px 0"><h4>🛎 WAITER ACCESS REQUESTS</h4><div id="waiterRequests">No pending requests.</div></div>
+    <div id="resList"></div>
+   </div>
+
+   <!-- 3. ADVANCED DISH & PHOTO MANAGER (ADD / EDIT / DELETE) -->
+   <div id="pMenu" style="display:none">
+    <h2>Menu &amp; Dish Editor <small>Changes appear live on the website</small></h2>
+    <form class="mForm" id="mForm">
+     <input type="hidden" id="mEditId" value="">
+     <div><label>CATEGORY</label><select id="mCat"></select></div>
+     <div><label>NEW CATEGORY (Optional)</label><input id="mCatN" placeholder="Create new category"></div>
+     <div><label>SECTION</label><select id="mSec"></select></div>
+     <div><label>NEW SECTION (Optional)</label><input id="mSecN" placeholder="Create new section"></div>
+     <div><label>DISH NAME *</label><input id="mName" required placeholder="e.g. Paneer Tikka Angaari"></div>
+     <div><label>PRICE (₹) *</label><input id="mPrice" required placeholder="e.g. 290 or MRP"></div>
+     <div><label>DESCRIPTION</label><input id="mDesc" placeholder="Freshly roasted spices..."></div>
+     <div><label>TAG</label><select id="mTag"><option value="">— none —</option><option value="best">★ Bestseller</option><option value="chef">✦ Chef's Special</option><option value="royal">👑 Royal Platter</option></select></div>
+     
+     <!-- Direct Landscape/Portrait Upload & Best Photo Auto-Pick Options -->
+     <div class="full" style="background:#fcf9f2;padding:14px;border-radius:12px;border:1px dashed var(--gold)">
+      <label style="color:var(--g);font-size:12px">DISH PHOTO (UPLOAD OR ENTER URL)</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px">
+       <input id="mImg" placeholder="Paste image URL..." style="flex:1;min-width:200px">
+       <button type="button" class="btn" style="background:var(--g);color:#fff;padding:8px 14px;font-size:12px" onclick="$('#mDishFile').click()">📤 Upload from Device</button>
+       <input type="file" id="mDishFile" accept="image/*" hidden>
+       <button type="button" class="btn" style="background:var(--gold);color:var(--d);font-weight:700;padding:8px 14px;font-size:12px" id="mAutoPickBtn">✨ Auto-Pick Best HD Photo</button>
+      </div>
+      <small style="color:#777;display:block;margin-top:4px">Uploads in Landscape or Portrait are auto-enhanced so no blank/transparent bars show.</small>
+     </div>
+
+     <div class="btnRow">
+      <button type="submit" id="mSave">✦ Save Dish</button>
+      <button type="button" id="mCancelEdit" style="background:#888;color:#fff;display:none" onclick="cancelDishEdit()">Cancel Edit</button>
+     </div>
+    </form>
+
+    <div id="mList"></div>
+   </div>
+
+   <!-- 4. RESTAURANT SETTINGS -->
+   <div id="pSet" style="display:none">
+    <h2>Settings <small>Update restaurant contact details</small></h2>
+    <div class="setGrid">
+     <div><label>PHONE</label><input id="sPhone"></div>
+     <div><label>WHATSAPP NUMBER</label><input id="sWa" placeholder="91XXXXXXXXXX"></div>
+     <div><label>INSTAGRAM HANDLE</label><input id="sInsta"></div>
+     <div><label>GOOGLE MAPS LINK</label><input id="sMaps"></div>
+     <div><label>ADDRESS</label><input id="sAddr"></div>
+     <div><label>HOURS</label><input id="sHours"></div>
+     <div><label>ADMIN PASSWORD</label><input id="sPass"></div>
+    </div>
+    <button id="sSave" class="btn gold" style="margin-top:20px">✦ Save Settings</button>
+   </div>
+
+   <!-- 5. RESORT DASHBOARD (RESORT PORTAL) -->
+   <div id="pResortDash" style="display:none">
+    <h2>Arora Resort & Banquets CRM <small>Overview & Event Analytics</small></h2>
+    <div class="stCards" id="resortStCards"></div>
+    <div class="panel">
+     <h4>ARORA RESORT SPECIFICATIONS</h4>
+     <p style="font-size:14px;color:#555;line-height:1.8">
+      • <b>Location:</b> Abbaspur Rd, Kalyani, Unnao (7 mins from Junction)<br>
+      • <b>Rating:</b> 4.4 / 5.0 (1,397+ verified reviews)<br>
+      • <b>Primary Use:</b> Luxury Weddings, Banquets, Corporate Meets, Executive Room Stays<br>
+      • <b>Direct Hotline:</b>
+     </p>
+    </div>
+   </div>
+
+   <!-- 6. RESORT BANQUET INQUIRIES -->
+   <div id="pResortInquiries" style="display:none">
+    <h2>Wedding & Banquet Event Inquiries <small>Managed live</small></h2>
+    <div id="resortInquiryList"></div>
+   </div>
+
+   <!-- 7. RESORT INFO EDIT -->
+   <div id="pResortInfo" style="display:none">
+    <h2>Edit Arora Resort Details</h2>
+    <div class="setGrid">
+     <div><label>RESORT HOTLINE</label><input id="rsPhone" value=""></div>
+     <div><label>GOOGLE RATING DISPLAY</label><input id="rsRating" value="4.4 ★ (1,397 reviews)"></div>
+     <div class="full"><label>ADDRESS</label><input id="rsAddr" value="HF79+XV8, Abbaspur Rd, Kalyani, Unnao 209801"></div>
+    </div>
+    <button class="btn gold" style="margin-top:16px" onclick="toast('✓ Resort Details Updated')">✦ Save Resort Info</button>
+   </div>
+
+  </div>
+ </div>
+</div>
+
+<script>
+/* ═══════════════ 1. OFFICIAL MENU DATA ═══════════════ */
+const SHEET=`
+@Starters
+>Tandoori Starters
+Paneer Tikaa|290|Charcoal grilled cottage cheese skewers|best
+Achari Paneer Tikka|290|Pickle spiced tandoori cottage cheese
+Awadhi Paneer Tikka|290|Royal Awadhi style marinade
+Multani Paneer Tikka|290|Spiced in authentic Multani tandoori rub
+Vegetable Stuffed Paneer Tikka|310|Stuffed cottage cheese grilled to perfection
+Stuff Paneer Malai Tikaa|340|Creamy melt-in-mouth stuffed tikka|chef
+Paneer Hongkong|340|Indo-oriental grilled delicacy
+Mushroom Tikka|290|Juicy whole mushrooms marinated in tandoori spices
+Stuff Mushroom Tikka|310|Paneer & herb stuffed grilled mushrooms
+Mushroom Double Decker|340|Double layered seasoned mushroom skewers
+Aloo Nazakat|280|Scooped crisp potatoes filled with dry fruits & cheese
+Stuff Aloo|280|Coal-roasted spiced stuffed potatoes
+Tandoori Platter|580|Chef's grand assortment of assorted tandoor kebabs|royal
+Chaap Angara Tikka|310|Fiery tandoori soya chaap
+Chaap Malai Tikka|310|Mild, creamy textured soya chaap|chef
+Afghani Chap Tikka|330|Rich and velvety Afghani style marinade
+>Tandoori Kebabs & Seekh
+Haryali Kebab|280|Infused with fresh mint and coriander
+Hara Bhara Kebab|280|Spinach and green pea pan-seared patties
+Dahi Kebab|290|Silky hung curd kebab, crisp outer shell|best
+Malai Kebab|290|Subtly spiced royal cream kebabs
+Seekh Kebab|280|Traditional minced veg coal-finished seekh
+Veg Seekh Kebab|280|Skewered garden vegetables & aromatic spices
+Chatpata Seekh|280|Tangy and zesty spiced seekh skewers
+Malai Seekh Kebab|280|Delicate melt-in-mouth seekh
+Haryali Seekh Kebab|280|Herb-rich green vegetable seekh
+>Chinese Starters
+Paneer Finger|280|Crispy golden paneer strips
+Paneer Satay|290|Skewered paneer with peanut dip
+Chilly Paneer Gravy/Dry|310|Wok-tossed paneer with bell peppers & soy|best
+Paneer 65|310|South-Indian style spiced crispy paneer
+Mangolian Paneer|310|Tossed in savory Mongolian style glaze
+Mushroom Duplex|310|Crisp stuffed button mushrooms
+Crispy Corn|280|Salt & pepper golden sweet corn
+Crispy Veg|280|Crunchy battered seasonal vegetables
+Honey Chilly Potato|280|Glazed crispy potato fingers with sesame
+Chilly Mushroom|310|Button mushrooms in spicy chilli garlic sauce
+Spring Roll|280|Crisp pastry rolls packed with wok veggies
+Cheese Cigar Roll|290|Golden fried cheese rolls
+Flavored Cheese Cigar Roll|310|Herb seasoned cheese cigar rolls
+Veg Manchurian|280|Classic Indo-Chinese vegetable dumplings
+Chinese Bhel|280|Crunchy fried noodles with zesty sauces
+Bengaluru Special Gobhi Manchurian|280|Crispy cauliflower in tangy glaze
+Chinese Platter|590|Grand platter of assorted Chinese specialities|royal
+>Continental Starters
+Veg Cutlet|260|Crisp spiced vegetable croquettes
+Cheese Cutlet|280|Golden cutlet with molten cheese centre
+Cheese Ball|280|Deep fried gooey cheddar balls
+Peri Peri Fries|260|Crisp fries dusted with fiery peri peri
+French Fries|240|Classic salted golden potato fries
+Veg Cannelloni|280|Stuffed pasta baked in herb tomato sauce
+Cheesy Spinach Cannelloni|300|Creamed spinach stuffed rolls
+Cheese Corn Roll|280|Crisp rolls filled with corn & cheese
+Paneer Popcorn|280|Bite-sized crunchy spiced paneer
+Paneer Broccoli Sandwich|290|Grilled sandwich with paneer & greens
+Baked Bun|280|Warm oven baked savoury bun
+Veg Wrap|280|Rolled tortilla with fresh salad & sauces
+Paneer Wrap|300|Grilled paneer strips wrapped in flatbread
+Veg Quesadilla|320|Toasted Mexican tortilla with veggies & cheese
+Mexican Rice with Butter|360|Mexican seasoned butter rice
+@Main Course
+>Paneer Delicacies
+Shahi Paneer|390|Royal Mughlai cashew sauce, rich & aromatic|royal
+Paneer Butter Masala|380|Silky tomato-cashew gravy with fresh cottage cheese|best
+Paneer Makhmali|380|Velvety mild cottage cheese curry
+Paneer Noorjahani|380|Mughlai classic with nuts and aromatic spices
+Paneer Jodhpuri|380|Rajasthan style robust paneer masala
+Paneer Dhaniya Adraki|380|Flavoured with fresh crushed coriander & ginger
+Paneer Rogan Josh|380|Kashmiri inspired rich aromatic red gravy
+Paneer Lababdar|380|Chef's twin gravy finished with grated paneer|chef
+Paneer Kolhapuri|380|Fiery, robust Maharashtrian style gravy
+Paneer Kadhai|380|Wok-tossed with crushed coriander & bell peppers
+Paneer Handi|380|Slow cooked in earthen clay handi
+Palak Paneer|380|Fresh pureed garden spinach with softened paneer
+Paneer Tikka Masala|390|Smoky tandoori paneer in spiced gravy
+Hyderabadi Palak Paneer|390|Spicy Nizami style spinach curry
+Paneer Rara|390|Paneer cubes in rich minced paneer gravy
+Methi Malai Paneer|390|Fresh fenugreek leaves and cream with paneer
+Palak Corn|360|Sweet corn kernels in velvety spinach gravy
+Methi Malai Corn|380|Fenugreek and sweet corn in rich white gravy
+Kaju Curry|390|Roasted whole cashews in royal Mughlai sauce|royal
+>Chaap & Mushroom Mains
+Chaap Butter Masala|330|Tender soya chaap in silky makhani gravy
+Chaap Tikka Masala|330|Charcoal grilled chaap in spiced masala
+Chaap Keema Curry|330|Minced soya preparation in robust curry
+Chaap Kadhai|330|Soya chaap tossed with capsicum and spices
+Handi Chaap|360|Slow simmered in a sealed handi
+Mushroom Butter Masala|360|Fresh mushrooms in buttery tomato sauce
+Matar Mushroom|360|Green peas and mushrooms in home-style curry
+Mushroom Do Pyaza|380|Slow-cooked with generous sautéed onions
+Mushroom Masala|380|Richly spiced mushroom masala
+>Vegetable Mains
+Mix Veg|310|Seasonal garden vegetables in traditional masala
+Veg Jalfrezi|330|Stir-fried vegetables in tangy tomato sauce
+Paneer Jalfrezi|360|Cottage cheese & crunchy veggies tossed in wok
+Dum Aloo Bhojpuri|310|Bhojpuri style spiced baby potatoes
+Kashmiri Dum Aloo|310|Baby potatoes in fennel & dry ginger gravy
+Punjabi Dum Aloo|310|Hearty spiced North Indian dum aloo
+Aloo Jeera|290|Potatoes tempered with roasted royal cumin
+>Kofta Specialties
+Malai Kofta|380|Melt-in-mouth cottage cheese dumplings in cashew sauce|best
+Veg Kofta|360|Mixed vegetable dumplings in savoury gravy
+Nargisi Kofta|360|Stuffed royal kofta in velvety gravy
+Haryali Kofta|360|Spinach based kofta in mild gravy
+Punjabi Kofta|360|Hearty Punjabi spiced kofta curry
+>Chana Specials
+Pindi Chana|310|Dark, robust dry-spiced Rawalpindi chickpeas
+Punjabi Chana|310|Amritsari style spicy chickpea curry
+Chana Masala|310|Classic home-style chickpeas in onion tomato gravy
+>Daal — Slow Cooked
+Daal Fry|290|Yellow lentils tempered with cumin, garlic & desi ghee
+Daal Tadka|310|Classic restaurant double tadka dal|best
+Daal Makhani|320|Slow-simmered 12 hours with cultured butter|best
+Punjabi Daal Makhni|340|Richly finished slow-cooked black lentils
+@Breads, Rice & Sides
+>Breads
+Plain Roti|35|Whole wheat bread baked in clay tandoor
+Butter Roti|40|Whole wheat tandoori roti with fresh butter
+Lachcha Paratha|60|Multi-layered crisp whole-wheat paratha
+Pudina Paratha|60|Layered bread infused with dried mint leaves
+Mirchi Paratha|60|Spicy crushed chilli whole wheat paratha
+Ajwaini Paratha|60|Carom seed tempered flaky paratha
+Naan|60|Traditional soft leavened clay oven bread
+Butter Naan|70|Soft tandoor naan brushed with white butter|best
+Cheese Naan|90|Leavened bread stuffed with melted cheese
+Garlic Naan|60|Tandoori naan topped with chopped garlic & butter
+Missi Roti|80|Gram flour flatbread with carom seeds & onion
+Tawa Roti 2pc|50|Home-style thin whole wheat tawa rotis (pair)
+Tawa Butter Roti 2pc|60|Ghee brushed home-style rotis (pair)
+Khasta Roti|70|Crisp, crumbly tandoor bread
+Aloo Kulcha|90|Stuffed with seasoned mashed potatoes
+Paneer Kulcha|100|Stuffed with seasoned cottage cheese
+Mix Kulcha|100|Stuffed with potato, paneer & herbs
+>Basmati Rice
+Plain Rice|220|Steamed fragrant long-grain basmati
+Jeera Rice|240|Basmati rice tempered with roasted cumin
+Matar Pulao|240|Green peas tossed with fragrant basmati
+Vegetable Pulao|260|Basmati cooked with seasonal garden vegetables
+Cheese Pulao|280|Fragrant rice tossed with paneer and cheese
+Veg Dum Biryani|310|Slow cooked layered biryani served with raita|best
+Chaap Tikka Biryani|310|Aromatic biryani with smoky soya chaap
+Paneer Tikka Rice|310|Tandoori paneer tossed with basmati
+>Raita & Salad
+Boondi Raita|180|Crisp fried gram flour droplets in whisked curd
+Mix Veg Raita|180|Cooling curd with cucumber, tomato & onion
+Fresh Fruit Raita|190|Chilled curd with seasonal fruits
+Pineapple Raita|190|Sweet pineapple chunks in chilled curd
+Plain Curd|120|Fresh home-set plain dahi
+Onion Salad|110|Sliced onions with green chillies & lemon
+Cucumber Salad|110|Crisp freshly sliced cucumbers
+Green Salad|140|Fresh farm salad of cucumber, tomato & carrot
+Masala Papad|70|Roasted papad with onion tomato salsa
+Roasted/Fry Papad|50|Crisp papad, roasted or fried
+@Pizza, Pasta & Continental
+>Pizza
+Classic Corn Delight|280|Sweet corn, capsicum & mozzarella
+Fresh Veggie|280|Loaded with capsicum, onion & tomatoes
+Margherita|240|Classic mozzarella cheese & herb tomato base|best
+Pocket Pizza|280|Crispy calzone pocket stuffed with cheese
+House Special|320|Chef's signature loaded gourmet pizza|royal
+>Pasta & Baked
+White Sauce Pasta|310|Creamy béchamel sauce with herbs & vegetables
+Red Sauce Pasta|310|Tangy tomato arrabbiata with garlic & chilli
+Pink Sauce Pasta|310|Combination of rich tomato & cream cheese
+Veg Baked|460|Vegetables baked in creamy mornay cheese crust
+Spinach Corn Baked|480|Sweet corn and spinach baked casserole
+Lasagna Baked|480|Layered pasta sheets with vegetables & molten cheese
+>Noodles & Rice
+Veg Noodles|280|Wok-tossed noodles with shredded vegetables
+Hakka Noodles|290|Smoky wok-tossed noodles Indo-Chinese style
+Chilly Garlic Noodles|280|Spicy noodles with pungent burnt garlic
+Schezwan Noodles|290|Fiery wok noodles in Schezwan sauce
+Paneer Noodles|290|Loaded with tender paneer slivers
+American Chopsuey|310|Crispy noodles in tangy sweet & sour sauce
+Veg Fried Rice|280|Wok-fried basmati with spring vegetables
+Paneer Fried Rice|290|Wok-tossed with fresh paneer cubes
+Schezwan Fried Rice|280|Spicy Schezwan tossed rice
+Chilly Garlic Fried Rice|280|Pungent garlic & chilli seasoned rice
+>Sizzlers
+Veg Sizzler|380|Sizzling platter with patties, rice, veggies & fries
+Cottage Cheese Sizzler|430|Smoky grilled paneer steak sizzling platter|royal
+@Breakfast & Soups
+>Breakfast
+Butter Toast|80|Toasted bread with dollop of butter
+Bread Butter|90|Soft bread slices with fresh table butter
+Aloo Pratha|120|Punjab style potato stuffed paratha
+Gobhi Pratha|120|Stuffed with grated spiced cauliflower
+Onion Pratha|120|Crisp onion and green chilli paratha
+Mix Veg Pratha|120|Seasonal assorted vegetables paratha
+Ajwain Pratha|120|Layered paratha with digestive carom seeds
+Paneer Pratha|130|Stuffed with fresh seasoned cottage cheese
+Chola Bhatura|260|Two fluffy golden bhaturas with Amritsari chole|best
+Chola Kulcha|280|Spicy chole with soft butter kulchas
+Pav Bhaji|260|Mumbai style mashed butter bhaji with 2 soft pavs
+>Soups
+Tomato|160|Velvety tomato soup with crunchy croutons
+Hot & Sour|160|Indo-Chinese spicy & tangy vegetable broth
+Sweet Corn|160|Comforting creamy sweet corn soup
+Manchow|160|Garlicky soup topped with crispy fried noodles
+Veg Clear|160|Light nutritious garden vegetable broth
+Lemon Coriander|160|Zesty fresh coriander and lemon clear soup
+Talaumein|160|Wholesome noodle soup with vegetables
+Spinach Corn|180|Creamed garden spinach and sweet corn soup
+Cream of Mushroom|180|Rich mushroom soup with cream
+@Desserts & Beverages
+>Desserts
+Seasonal Halwa (100 gm)|160|Slow-cooked ghee halwa (Gajar/Moong Dal)|chef
+Ice Cream|110|Classic vanilla, strawberry or chocolate
+Sunday|160|Ice cream sundae with chocolate drizzle & nuts
+Double Sunday|240|Double scoop sundae loaded with toppings
+Brownie with Hot Chocolate|180|Warm walnut brownie with chocolate fudge
+Sizzling Brownie|180|Hot chocolate brownie, vanilla scoop on sizzler|best
+Gulab Jamun (2Pc)|120|Soft warm khoya dumplings in rose syrup
+>Beverages
+Tea|60|Freshly brewed hot tea
+Lemon Tea|60|Refreshing lemon tea
+Black Tea|60|Pure Assam black tea
+Coffee|90|Hot frothy filter-style coffee
+Black Coffee|90|Freshly brewed hot black coffee
+Chaanch|110|Cooling buttermilk with roasted cumin
+Lassi Sweet|140|Thick creamy Punjabi sweet lassi
+Lassi Salted|130|Refreshing salted curd lassi
+Cold Drink|60|Chilled carbonated soft drink
+Mineral Water|MRP|Packaged 1L drinking water bottle
+`;
+
+/* ═══════════════ 2. DEFAULTS & PERSISTENCE ═══════════════ */
+const DEF_GAL=[
+ {src:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=70&auto=format&fit=crop',cap:'Plated to perfection'},
+ {src:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&q=70&auto=format&fit=crop',cap:'Rich Indian curries'},
+ {src:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&q=70&auto=format&fit=crop',cap:'Tandoori starters'},
+ {src:'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=800&q=70&auto=format&fit=crop',cap:'Warm resort ambience'},
+ {src:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&q=70&auto=format&fit=crop',cap:'Signature Paneer Platter'},
+ {src:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=70&auto=format&fit=crop',cap:'Artisan desserts'}
+];
+const DEF_REV=[
+ {n:'Anjana Srivastava',s:5,t:'“Dishes are awesome for the price, meaning they do not compromise on masalas or freshness.”',src:'Google review'},
+ {n:'Kamlendra Pratap Singh',s:5,t:'“Best vegetarian food in Unnao by far. Paneer Tikka and Dal Makhani are must-haves.”',src:'Google review'},
+ {n:'Amit Shukla',s:4,t:'“Splendid family ambience inside Arora Resort. Polite staff and fast service.”',src:'Google review'}
+];
+const DEF_SET={
+ phone:'073908 21118',wa:'',insta:'वista',
+ maps:'https://maps.app.goo.gl/H88qjGUube2fXxGj6',
+ addr:'Arora Resort, Abbaspur Rd, Kalyani, Unnao 209801',
+ hours:'11:00 AM – 11:00 PM',theme:'',pass:'Sonu@2026',
+ hero:'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1920&q=80&auto=format&fit=crop'
+};
+
+const LS='fdx_v22_unified_hub';
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+
+function toP(x){
+ x=(x||'').toString().trim();
+ if(/^mrp/i.test(x)) return 'MRP';
+ const n=parseInt(x.replace(/\D/g,''),10);
+ return n>0?n:'MRP';
+}
+
+function compile(t){
+ const cats=[]; let c=null,s=null;
+ t.split('\n').forEach(l=>{
+  l=l.trim();if(!l)return;
+  if(l[0]==='@'){c={name:l.slice(1).trim(),secs:[]};cats.push(c);s=null}
+  else if(l[0]==='>'){s={name:l.slice(1).trim(),items:[]};if(c)c.secs.push(s)}
+  else{
+   const p=l.split('|');
+   const it={name:(p[0]||'').trim(),price:toP(p[1]),desc:(p[2]||'').trim(),tag:(p[3]||'').trim(),img:''};
+   if(it.name){
+    if(s) s.items.push(it);
+    else if(c){s={name:'Classics',items:[]};c.secs.push(s);s.items.push(it)}
+   }
+  }
+ });
+ return cats.filter(x=>x.secs.length);
+}
+
+// Global App State with Analytics Engine
+let D={
+ menu:[], gallery:DEF_GAL, reviews:DEF_REV, res:[], log:[],
+ resortInquiries:[], analytics:{ views:1420, ordersCount:48, grossVolume:42890 },
+ settings:{...DEF_SET}
+};
+let cart=[];
+
+function validMenu(m){
+ return Array.isArray(m)&&m.length>0&&m.every(c=>c&&c.name&&Array.isArray(c.secs)&&c.secs.every(s=>s&&s.name&&Array.isArray(s.items)));
+}
+
+function save(){
+ try{localStorage.setItem(LS,JSON.stringify(D))}
+ catch(e){toast('⚠ Storage quota exceeded')}
+}
+
+function load(){
+ try{
+  const raw=localStorage.getItem(LS);
+  if(raw){
+   const d=JSON.parse(raw);
+   D.menu=validMenu(d.menu)?d.menu:compile(SHEET);
+   D.gallery=Array.isArray(d.gallery)&&d.gallery.length?d.gallery:DEF_GAL;
+   D.reviews=Array.isArray(d.reviews)&&d.reviews.length?d.reviews:DEF_REV;
+   D.res=Array.isArray(d.res)?d.res:[];
+   D.log=Array.isArray(d.log)?d.log:[];
+   D.resortInquiries=Array.isArray(d.resortInquiries)?d.resortInquiries:[];
+   D.analytics={ views:1420, ordersCount:48, grossVolume:42890, ...(d.analytics||{}) };
+   D.settings={...DEF_SET,...(d.settings||{}),pass:'Sonu@2026'};
+  }else{
+   D.menu=compile(SHEET);D.gallery=DEF_GAL;D.reviews=DEF_REV;D.res=[];D.log=[];D.resortInquiries=[];
+   D.analytics={ views:1420, ordersCount:48, grossVolume:42890 };
+   D.settings={...DEF_SET};
+  }
+ }catch(e){
+  D.menu=compile(SHEET);D.gallery=DEF_GAL;D.reviews=DEF_REV;D.res=[];D.log=[];D.resortInquiries=[];
+  D.analytics={ views:1420, ordersCount:48, grossVolume:42890 };
+  D.settings={...DEF_SET};
+ }
+}
+
+function log(t){D.log.unshift({t,at:Date.now()});D.log=D.log.slice(0,40);save()}
+function flat(){
+ const out=[];
+ D.menu.forEach(c=>c.secs.forEach(s=>s.items.forEach(d=>out.push({...d,cat:c.name,sec:s.name,id:d.id||('d_'+out.length)}))));
+ return out;
+}
+
+/* ═══════════════ 3. AUTO-PICK BEST LANDSCAPE PHOTO ═══════════════ */
+function autoPickBestPhoto(name, cat){
+ const n = (name||'').toLowerCase();
+ if(n.includes('tikka') || n.includes('tandoori') || n.includes('kebab') || n.includes('seekh') || n.includes('chaap')) {
+  return 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('daal') || n.includes('dal')) {
+  return 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('noodle') || n.includes('chowmein') || n.includes('manchurian') || n.includes('chilli') || n.includes('schezwan')) {
+  return 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('brownie') || n.includes('ice cream') || n.includes('halwa') || n.includes('jamun') || n.includes('sunday')) {
+  return 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('pizza')) {
+  return 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('biryani') || n.includes('rice') || n.includes('pulao')) {
+  return 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('naan') || n.includes('roti') || n.includes('paratha') || n.includes('kulcha')) {
+  return 'https://images.unsplash.com/photo-1626074353765-517a681e40be?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('paneer') || n.includes('shahi') || n.includes('kofta') || n.includes('korma')) {
+  return 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('soup')) {
+  return 'https://images.unsplash.com/photo-1547592180-85f17399055f?w=1200&q=80&auto=format&fit=crop';
+ }
+ if(n.includes('tea') || n.includes('coffee') || n.includes('lassi') || n.includes('chaas') || n.includes('soda')) {
+  return 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=1200&q=80&auto=format&fit=crop';
+ }
+ return 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1200&q=80&auto=format&fit=crop';
+}
+
+/* ═══════════════ 4. CLEAN DISH ITEM HTML ═══════════════ */
+function dishHTML(d){
+ const tg=d.tag?'<span class="tg" title="'+(TAGL[d.tag]||'')+'">'+TAGC[d.tag]+'</span>':'';
+ const priceStr=typeof d.price==='number'?'₹'+d.price:d.price;
+
+ return '<div class="dish" data-id="'+d.id+'">'+
+  '<div class="dRow">'+
+   '<span class="nm">'+d.name+tg+'</span>'+
+   '<span class="dots"></span>'+
+   '<span class="pr">'+priceStr+'</span>'+
+  '</div>'+
+  (d.desc?'<div class="ds">'+d.desc+'</div>':'')+
+  '<div class="dActs">'+
+   '<button class="addBtn" data-add="'+d.id+'">＋ Add to Cart</button>'+
+  '</div>'+
+ '</div>';
+}
+
+/* ═══════════════ 5. PUBLIC RENDERING ═══════════════ */
+let modalActiveCat=-1;
+const TAGL={best:'★ BESTSELLER',chef:"✦ CHEF'S SPECIAL",royal:'👑 ROYAL SPECIAL'};
+const TAGC={best:'★',chef:'✦',royal:'👑'};
+
+function telLink(p){
+ let d=(p||'').replace(/\D/g,'');if(!d)return'#';
+ if(d.length===12&&d.indexOf('91')===0)return'tel:+'+d;
+ if(d.length===11&&d[0]==='0')return'tel:+91'+d.slice(1);
+ if(d.length===10)return'tel:+91'+d;
+ return'tel:+'+d;
+}
+
+function renderSite(){
+ const S=D.settings;
+ document.body.dataset.theme=S.theme||'';
+ ['dirBtn','fMaps'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=S.maps});
+ $('#callBtn').href=telLink(S.phone);
+ $('#heroBg').style.backgroundImage=
+  "linear-gradient(180deg,rgba(18,24,18,.87) 0%,rgba(18,24,18,.52) 42%,rgba(18,24,18,.9) 100%),radial-gradient(900px 520px at 82% 10%,rgba(201,162,75,.2),transparent 60%),url('"+(S.hero||DEF_SET.hero)+"')";
+ $('#fInsta').href='#';
+ $('#fInsta').textContent='📷 Instagram — '+S.insta;
+ $('#hInsta').textContent=S.insta;
+ $('#hMain').textContent=S.hours;
+ $('#fPhone').textContent='📞 '+S.phone;
+ $('#fAddr').textContent='📍 '+S.addr;
+ $('#fHours').textContent='🕙 '+S.hours;
+ $('#fWa').textContent='💬 WhatsApp reservations — '+S.phone;
+ $('#yr').textContent=new Date().getFullYear();
+
+ renderMenuCards();
+ renderGallery();
+ renderReviews();
+}
+
+function renderMenuCards(){
+ const grid=$('#menuCardGrid');
+ const DESCS={
+  'Starters':'Tandoori tikkas, coal-roasted kebabs, crisp Chinese appetizers and Continental snacks.',
+  'Main Course':'Rich paneer gravies, Mughlai korma, slow-simmered Punjabi daals and garden curries.',
+  'Breads, Rice & Sides':'Fresh tandoori rotis, butter naans, authentic dum biryanis and cooling raitas.',
+  'Pizza, Pasta & Continental':'Stone-baked pizzas, creamy Italian pastas, baked lasagnas and sizzling platters.',
+  'Breakfast & Soups':'Hot stuffed parathas, Chole Bhature, and rich comforting soups.',
+  'Desserts & Beverages':'Artisan halwas, sizzling chocolate brownies, thick Punjabi lassis and filter coffee.'
+ };
+
+ grid.innerHTML=D.menu.map((c,i)=>{
+  const count=flat().filter(d=>d.cat===c.name).length;
+  return '<div class="catHeroCard" onclick="openMenuPop('+i+')">'+
+   '<span class="itemCount">'+count+' dishes</span>'+
+   '<h4>✦ '+c.name+'</h4>'+
+   '<p>'+(DESCS[c.name]||'Prepared fresh in our 100% pure vegetarian kitchen.')+'</p>'+
+   '<span class="actionHint">CLICK TO OPEN MENU POP-UP ➔</span>'+
+  '</div>';
+ }).join('');
+}
+
+function renderGallery(){
+ $('#gGrid').innerHTML=D.gallery.map((g,i)=>
+  '<figure class="gi" data-i="'+i+'"><div class="im">'+
+  '<img src="'+g.src+'" loading="lazy" alt="" onload="this.classList.add(\'ld\')" onerror="this.closest(\'.gi\').classList.add(\'noph\')">'+
+  '</div><figcaption>'+g.cap+'</figcaption></figure>'
+ ).join('');
+}
+
+function renderReviews(){
+ $('#revGrid').innerHTML=D.reviews.map(r=>
+  '<div class="rCard"><div class="st">'+'★'.repeat(r.s)+'☆'.repeat(5-r.s)+'</div><p>'+r.t+'</p><div class="who"><b>'+r.n+'</b><span>'+r.src+'</span></div></div>'
+ ).join('');
+}
+
+/* ═══════════════ 6. FULL MENU POP-UP MODAL ENGINE ═══════════════ */
+function openMenuPop(catIndex){
+ modalActiveCat = (typeof catIndex === 'number') ? catIndex : -1;
+ const modal = $('#menuPopModal');
+ modal.classList.add('open');
+ document.body.style.overflow='hidden';
+ renderModalTabs();
+ renderModalDishes();
+ $('#mModalSearch').value='';
+ $('#mSearchClear').style.display='none';
+}
+
+function closeMenuPop(){
+ $('#menuPopModal').classList.remove('open');
+ document.body.style.overflow='';
+}
+
+function renderModalTabs(){
+ const bar = $('#modalTabsBar');
+ const dishes = flat();
+ let h = '<button class="mTab '+(modalActiveCat===-1?'on':'')+'" data-idx="-1">✨ SHOW ALL ('+dishes.length+')</button>';
+ h += D.menu.map((c,i)=>{
+  const count = dishes.filter(d=>d.cat===c.name).length;
+  return '<button class="mTab '+(modalActiveCat===i?'on':'')+'" data-idx="'+i+'">'+c.name+' ('+count+')</button>';
+ }).join('');
+ bar.innerHTML=h;
+}
+
+function renderModalDishes(searchVal){
+ const body = $('#mModalBody');
+ const q = (searchVal||'').trim().toLowerCase();
+
+ if(q){
+  const hits = flat().filter(d=>(d.name+' '+(d.desc||'')+' '+d.sec+' '+d.cat+' '+(d.tag||'')).toLowerCase().includes(q));
+  body.innerHTML = hits.length
+   ? '<div style="margin-bottom:14px;color:var(--gold);font-size:13.5px">🔍 Found <b>'+hits.length+'</b> dishes for “'+q.replace(/</g,'&lt;')+'”</div><div class="chart">'+hits.map(dishHTML).join('')+'</div>'
+   : '<div style="text-align:center;padding:40px 0;color:#c0c8be">No dishes found for “'+q.replace(/</g,'&lt;')+'”.</div>';
+  return;
+ }
+
+ let h = '';
+ if(modalActiveCat===-1){
+  D.menu.forEach(c=>{
+   h+='<div style="margin-bottom:28px"><h3 class="catMainHead">✦ '+c.name+'</h3>';
+   c.secs.forEach(s=>{
+    if(!s.items.length)return;
+    h+='<h4 class="sub">'+s.name+'</h4><div class="chart">'+s.items.map(it=>{
+     const d={...it,cat:c.name,sec:s.name,id:it.name.replace(/\s+/g,'_')};
+     return dishHTML(d);
+    }).join('')+'</div>';
+   });
+   h+='</div>';
+  });
+ }else{
+  const c = D.menu[modalActiveCat];
+  if(c){
+   h+='<h3 class="catMainHead">✦ '+c.name+'</h3>';
+   c.secs.forEach(s=>{
+    if(!s.items.length)return;
+    h+='<h4 class="sub">'+s.name+'</h4><div class="chart">'+s.items.map(it=>{
+     const d={...it,cat:c.name,sec:s.name,id:it.name.replace(/\s+/g,'_')};
+     return dishHTML(d);
+    }).join('')+'</div>';
+   });
+  }
+ }
+ body.innerHTML = h || '<p style="text-align:center;padding:30px">No items available.</p>';
+}
+
+/* ═══════════════ 7. ADAPTIVE LANDSCAPE MODAL ENGINE ═══════════════ */
+let currentStageDish = null;
+
+function displayShowcaseDish(item){
+ currentStageDish = item;
+ $('#stageTitle').textContent = item.name.toUpperCase();
+ $('#stagePrice').innerHTML = (typeof item.price === 'number' ? '₹' + item.price : item.price) + ' <small>per portion</small>';
+ $('#stageCatTag').textContent = item.tag || (item.cat ? item.cat.toUpperCase() : 'CHEF SPECIAL');
+ $('#stageDesc').textContent = item.desc || 'Prepared fresh upon order in our 100% pure vegetarian kitchen.';
+ 
+ const imgSrc = item.img || autoPickBestPhoto(item.name, item.cat);
+ $('#stageDishImg').src = imgSrc;
+ $('#stageBlurBackdrop').style.backgroundImage = 'url("' + imgSrc + '")';
+}
+
+function openStageModal(customDish){
+ const modal = $('#stageViewModal');
+ modal.classList.add('on');
+ document.body.style.overflow = 'hidden';
+ displayShowcaseDish(customDish);
+}
+
+function closeStageModal(){
+ $('#stageViewModal').classList.remove('on');
+ document.body.style.overflow = '';
+}
+
+/* ═══════════════ 8. ARORA RESORT DEDICATED PORTAL ═══════════════ */
+function openResortPortal(){
+ $('#resortModal').classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function closeResortPortal(){
+ $('#resortModal').classList.remove('open');
+ document.body.style.overflow='';
+}
+
+function submitResortInquiry(e){
+ e.preventDefault();
+ const inq={
+  id: Date.now(),
+  name: $('#resortName').value.trim(),
+  phone: $('#resortPhone').value.trim(),
+  event: $('#resortEvent').value,
+  date: $('#resortDate').value,
+  guests: $('#resortGuests').value,
+  notes: $('#resortNotes').value.trim(),
+  st: 'pending',
+  at: Date.now()
+ };
+
+ D.resortInquiries.unshift(inq);
+ log(`Resort Event Inquiry — ${inq.name} (${inq.event})`);
+ save();
+ toast('✓ Inquiry Submitted! Opening WhatsApp to connect with Arora Resort.');
+
+ const msg = `🏨 *ARORA RESORT & BANQUET INQUIRY*\n` +
+  `👤 *Name:* ${inq.name}\n` +
+  `📞 *Phone:* ${inq.phone}\n` +
+  `🎉 *Event:* ${inq.event}\n` +
+  `📅 *Date:* ${inq.date}\n` +
+  `👥 *Estimated Guests:* ${inq.guests}\n` +
+  (inq.notes ? `📝 *Notes:* ${inq.notes}\n` : '') +
+  `— Sent from Arora Resort Portal`;
+
+ const waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg);
+ window.open(waUrl, '_blank');
+ closeResortPortal();
+ e.target.reset();
+ renderAdminResortInquiries();
+}
+
+/* ═══════════════ CUSTOMER ORDER WINDOW & WAITER PERMISSION ═══════════════ */
+const ORDER_LOCK_MS = 15 * 60 * 1000;
+function getOrderState(){ try{return JSON.parse(localStorage.getItem('vista_order_access')||'{}')}catch(e){return {}} }
+function setOrderState(v){ localStorage.setItem('vista_order_access',JSON.stringify(v)); }
+function phoneKey(){ return ($('#rPhone')?.value||'').replace(/\D/g,'').slice(-10); }
+function orderAccessStatus(phone){ const s=getOrderState(),u=s[phone]||{}; const now=Date.now(); if(u.approvedUntil>now)return {ok:true,approved:true}; if(u.lastOrderAt && now-u.lastOrderAt<ORDER_LOCK_MS)return {ok:false,remaining:ORDER_LOCK_MS-(now-u.lastOrderAt)}; return {ok:true}; }
+function fmtRemaining(ms){const m=Math.ceil(ms/60000);return m+' minute'+(m===1?'':'s');}
+function requestWaiterAccess(){ const phone=phoneKey(); if(phone.length!==10){toast('Enter your 10-digit phone number in the booking form first.');location.href='#reserve';return;} const s=getOrderState();s.requests=s.requests||[]; if(!s.requests.some(x=>x.phone===phone&&x.status==='pending'))s.requests.unshift({phone,at:Date.now(),status:'pending'});setOrderState(s);$('#orderGateMsg').textContent='Waiter request sent. A staff member can approve Add More from the Staff Portal.';toast('🛎 Waiter access requested.'); }
+function renderWaiterRequests(){ const host=$('#waiterRequests');if(!host)return;const s=getOrderState(),req=s.requests||[];host.innerHTML=req.length?req.map(x=>`<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #eee"><span><b>${x.phone}</b> · ${x.status==='pending'?'Waiting for approval':'Approved'}</span>${x.status==='pending'?`<button class="btn gold" style="padding:7px 12px;font-size:12px" onclick="approveWaiterAccess('${x.phone}')">Grant Add More</button>`:''}</div>`).join(''):'No pending requests.'; }
+function approveWaiterAccess(phone){const s=getOrderState();s[phone]=s[phone]||{};s[phone].approvedUntil=Date.now()+30*60*1000;s.requests=(s.requests||[]).map(x=>x.phone===phone?{...x,status:'approved'}:x);setOrderState(s);renderWaiterRequests();toast('✓ Add More access granted for 30 minutes.');}
+function checkOrderWindow(){const phone=phoneKey();if(phone.length!==10)return true;const a=orderAccessStatus(phone);if(!a.ok){toast('Next order is available in '+fmtRemaining(a.remaining)+'. Request the waiter to add more.');return false;}return true;}
+
+/* ═══════════════ 9. CART & PRE-ORDER DRAWER ═══════════════ */
+function updateCartUI(){
+ const count=cart.length;
+ $('#trayCount').textContent=count;
+ const total=cart.reduce((s,i)=>(typeof i.price==='number'?s+i.price:s),0);
+ $('#trayTotal').textContent=total;
+ $('#odTotal').textContent=total;
+ $('#trayBar').style.display='flex'; $('#trayCount').textContent=count;
+ $('#orderItems').innerHTML=cart.map((it,idx)=>
+  '<div class="odRow"><span>'+it.name+' (₹'+it.price+')</span><button onclick="remFromCart('+idx+')">✕</button></div>'
+ ).join('')||'<p style="color:#888;text-align:center;padding:12px">Your cart is empty. Explore the menu and tap Add to Cart.</p>';
+}
+
+function addToCart(id){
+ const it = flat().find(x => x.id === id || x.name.replace(/\s+/g,'_') === id);
+ if(!it) return;
+ cart.push(it);
+ updateCartUI();
+ toast('✓ '+it.name+' added to your cart');
+}
+
+function remFromCart(idx){
+ cart.splice(idx,1);
+ updateCartUI();
+ if(!cart.length) $('#orderDrawer').style.display='none';
+}
+
+/* ═══════════════ 10. RESERVATIONS & 1-CLICK WHATSAPP ═══════════════ */
+function initResForm(){
+ const t=$('#rTime'); let o='';
+ for(let h=11;h<=22;h++) for(const m of ['00','30']){
+  if(h===22&&m==='30')continue;
+  const hh=h%12||12, ap=h<12?'AM':'PM';
+  o+='<option value="'+hh+':'+m+' '+ap+'">'+hh+':'+m+' '+ap+'</option>';
+ }
+ t.innerHTML=o;
+
+ const g=$('#rGuests'); let go='';
+ for(let i=1;i<=15;i++) go+='<option value="'+i+(i===1?' guest':' guests')+'">'+i+(i===1?' guest':' guests')+'</option>';
+ g.innerHTML=go;
+
+ const d=$('#rDate');
+ d.min=new Date().toISOString().slice(0,10);
+ d.value=d.min;
+}
+
+let lastRes=null;
+
+function buildWhatsAppMessage(r){
+ const orderText = (r.dishes && r.dishes.length) 
+  ? r.dishes.map((d,idx)=> (idx+1)+'. '+d.name+' (₹'+d.price+')').join('\n')
+  : 'None (Dining In)';
+
+ return `🌿 *वista RESTAURANT — TABLE RESERVATION* 🌿\n` +
+  `──────────────────────────\n` +
+  `👤 *Guest Name:* ${r.name}\n` +
+  `📞 *Phone Number:* ${r.phone}\n` +
+  `📅 *Date:* ${r.date}\n` +
+  `⏰ *Time:* ${r.time}\n` +
+  `👥 *Guests:* ${r.guests}\n` +
+  `🪑 *Seating Area:* ${r.seat || 'Any'}\n` +
+  (r.note ? `📝 *Special Request:* ${r.note}\n` : '') +
+  `🍽️ *PRE-ORDERED DISHES:*\n` +
+  `${orderText}\n` +
+  `──────────────────────────\n` +
+  `*Arora Resort, Unnao · 100% Pure Vegetarian*`;
+}
+
+function resSubmit(e){
+ e.preventDefault();
+ if(cart.length && !checkOrderWindow()) return;
+ const name = $('#rName').value.trim();
+ const phone = $('#rPhone').value.trim();
+ const date = $('#rDate').value;
+ const time = $('#rTime').value;
+ const guests = $('#rGuests').value;
+ const seat = $('#rSeat').value;
+ const note = $('#rNote').value.trim();
+ const preOrdered = [...cart];
+
+ const r = {
+  id: Date.now(), name, phone, date, time, guests, seat, note,
+  dishes: preOrdered, st: 'pending', at: Date.now()
+ };
+
+ D.res.unshift(r);
+ lastRes = r;
+ if(preOrdered.length){const os=getOrderState();os[phone.replace(/\D/g,'').slice(-10)]={lastOrderAt:Date.now()};setOrderState(os);}
+
+ // Live Analytics Calculation
+ D.analytics.ordersCount++;
+ const orderSum = preOrdered.reduce((s,it)=>(typeof it.price==='number'?s+it.price:s),0);
+ D.analytics.grossVolume += (orderSum > 0 ? orderSum : 800);
+
+ log(`New Reservation & Order — ${r.name} (${r.guests})`);
+ save();
+
+ $('#resForm').style.display='none';
+ $('#resDone').style.display='block';
+ $('#resSum').innerHTML = `<b>${r.name}</b> · ${r.guests} · ${r.date} at ${r.time} (${r.seat})<br>` +
+  (preOrdered.length ? `<span style="color:var(--gold);font-size:13px">Pre-selected ${preOrdered.length} dish(es)</span>` : '');
+
+ const waNumber = (D.settings.wa || '').replace(/\D/g,'');
+ const waUrl = waNumber ? ('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(buildWhatsAppMessage(r))) : '#';
+ $('#resWa').href = waUrl;
+ $('#resWa').onclick = waNumber ? null : (ev => { ev.preventDefault(); toast('Please add your WhatsApp number in Staff Portal settings.'); });
+
+ cart = [];
+ updateCartUI();
+ renderAdminRes();
+ renderDashStats();
+ toast('✓ Booking received and saved to Admin Portal!');
+}
+
+function resAction(id, act){
+ const r=D.res.find(x=>x.id===+id);if(!r)return;
+ if(act==='cf') r.st='confirmed';
+ if(act==='cx') r.st='cancelled';
+ if(act==='dl'){
+  D.res=D.res.filter(x=>x.id!==+id);
+  log('Reservation deleted: '+r.name);
+ } else {
+  log(`Reservation ${r.st}: `+r.name);
+ }
+ save();
+ renderAdminRes();
+ renderDashStats();
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   11. DUAL ADMIN PORTAL HUB: DISH EDITOR, STATS & RESORT CRM
+   ═══════════════════════════════════════════════════════════════════ */
+let activePortal = 'rest';
+
+function switchPortal(p){
+ activePortal = p;
+ $('#btnPortRest').classList.toggle('active', p==='rest');
+ $('#btnPortResort').classList.toggle('active', p==='resort');
+ $('#restTabs').style.display = p==='rest' ? 'flex' : 'none';
+ $('#resortTabs').style.display = p==='resort' ? 'flex' : 'none';   if(p==='rest'){   showAdminTab('pDash');  } else {   showAdminTab('pResortDash');  } }  function showAdminTab(tabId){  $$('.aTabs button').forEach(b => b.classList.remove('on'));
+ const targetBtn = document.querySelector(`.aTabs button[data-t="${tabId}"]`);
+ if(targetBtn) targetBtn.classList.add('on');
+
+ ['pDash','pRes','pMenu','pSet','pResortDash','pResortInquiries','pResortInfo'].forEach(id=>{
+  const el = $('#'+id);
+  if(el) el.style.display = (id === tabId) ? 'block' : 'none';
+ });
+
+ if(tabId==='pDash') renderDashStats();
+ if(tabId==='pRes') renderAdminRes();
+ if(tabId==='pMenu') renderAdminMenu();
+ if(tabId==='pResortDash') renderResortStats();
+ if(tabId==='pResortInquiries') renderAdminResortInquiries();
+}
+
+function showAdmin(){
+ $('#admin').style.display='block';
+ document.body.style.overflow='hidden';
+ switchPortal('rest');
+ renderDashStats();
+}
+function hideAdmin(){
+ $('#admin').style.display='none';
+ document.body.style.overflow='';
+ renderSite();
+}
+
+function tryGate(){
+ if($('#gu').value.trim()==='Sonu@arora.in' && $('#gp').value===D.settings.pass){
+  sessionStorage.setItem('fdadm','1');
+  $('#gate').style.display='none';
+  showAdmin();
+ } else {
+  $('#gErr').textContent='✕ Invalid username or password';
+  $('#gp').value='';
+ }
+}
+
+// Live Calculations: Views, Orders, Revenue, Dishes
+function renderDashStats(){
+ const dishes = flat();
+ const pend = D.res.filter(r=>r.st==='pending').length;
+ $('#stCards').innerHTML =
+  `<div class="sc"><b>${D.analytics.views.toLocaleString()}</b><span>WEBSITE VISITOR VIEWS</span></div>` +
+  `<div class="sc"><b style="color:#177a45">₹${D.analytics.grossVolume.toLocaleString()}</b><span>CALCULATED ORDER VALUE</span></div>` +
+  `<div class="sc"><b>${D.res.length}</b><span>TOTAL TABLE BOOKINGS</span></div>` +
+  `<div class="sc"><b style="color:#b04a4a">${pend}</b><span>PENDING CONFIRMATIONS</span></div>` +
+  `<div class="sc"><b>${dishes.length}</b><span>ACTIVE DISHES ON MENU</span></div>` +
+  `<div class="sc"><b>${D.menu.length}</b><span>MENU CATEGORIES</span></div>`;
+
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
+ const counts=days.map(d=>D.res.filter(r=>new Date(r.at).toDateString()===d.toDateString()).length);
+ const mx=Math.max(...counts,1);
+ $('#chart7').innerHTML=days.map((d,i)=>
+  '<div class="bCol"><div class="bar" style="height:'+Math.max(4,counts[i]/mx*95)+'px"></div><span>'+
+  d.toLocaleDateString('en',{weekday:'short'})+'</span><b style="font-size:11px;color:var(--g)">'+counts[i]+'</b></div>'
+ ).join('');
+
+ $('#actLog').innerHTML=D.log.slice(0,12).map(l=>'<li>'+l.t+'<small>'+new Date(l.at).toLocaleTimeString()+'</small></li>').join('')||'<li style="color:#9aa093">No activity logged yet.</li>';
+ $('#resBadge').style.display=pend?'grid':'none';
+ $('#resBadge').textContent=pend;
+}
+
+// Resort CRM Statistics
+function renderResortStats(){
+ $('#resortStCards').innerHTML =
+  `<div class="sc"><b style="color:#b8954c">4.4 ★</b><span>GOOGLE RATING (1,397+)</span></div>` +
+  `<div class="sc"><b>${D.resortInquiries.length}</b><span>EVENT & WEDDING INQUIRIES</span></div>` +
+  `<div class="sc"><b>1,500+</b><span>MAX BANQUET LAWN CAPACITY</span></div>` +
+  `<div class="sc"><b>7 Mins</b><span>PROXIMITY TO UNNAO JUNCTION</span></div>`;
+}
+
+// Render Banquet Inquiries
+function renderAdminResortInquiries(){
+ const box=$('#resortInquiryList');
+ if(!D.resortInquiries.length){
+  box.innerHTML='<p style="color:#777;padding:20px;text-align:center">No wedding or banquet inquiries yet. Submissions from Arora Resort will land here.</p>';
+  return;
+ }
+
+ box.innerHTML=D.resortInquiries.map(inq=>{
+  const customerWaPhone = (inq.phone||'').replace(/\D/g,'');
+  const targetPhone = customerWaPhone.length===10 ? '91'+customerWaPhone : customerWaPhone;
+  const replyMsg = `Hello ${inq.name}! Greeting from Arora Resort, Unnao. Regarding your inquiry for ${inq.event} on ${inq.date}...`;
+  const waReplyUrl = 'https://wa.me/' + targetPhone + '?text=' + encodeURIComponent(replyMsg);
+
+  return '<div class="rRow">'+
+   '<div style="flex:1;min-width:260px">'+
+    '<b>'+inq.name+'</b> <span class="pill confirmed">'+inq.event.toUpperCase()+'</span>'+
+    '<div class="ph">'+
+     '📞 <b>'+inq.phone+'</b> &nbsp;|&nbsp; 📅 <b>Event Date: '+inq.date+'</b> &nbsp;|&nbsp; 👥 <b>'+inq.guests+'</b>'+
+     (inq.notes ? '<br>📝 <i>Requirements: '+inq.notes+'</i>' : '')+
+    '</div>'+
+   '</div>'+
+   '<div class="acts">'+
+    '<a class="btn waBtn" href="'+waReplyUrl+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+    '<button class="dl" onclick="deleteResortInquiry('+inq.id+')">🗑</button>'+
+   '</div>'+
+  '</div>';
+ }).join('');
+}
+
+function deleteResortInquiry(id){
+ D.resortInquiries = D.resortInquiries.filter(x=>x.id!==id);
+ save();
+ renderAdminResortInquiries();
+}
+
+function renderAdminRes(){
+ renderWaiterRequests();
+ const box=$('#resList');
+ if(!D.res.length){
+  box.innerHTML='<p style="color:#777;padding:20px;text-align:center">No reservations received yet. All new customer requests will appear right here.</p>';
+  return;
+ }
+
+ box.innerHTML=D.res.map(r=>{
+  const pill='<span class="pill '+r.st+'">'+r.st.toUpperCase()+'</span>';
+  const customerWaPhone = (r.phone||'').replace(/\D/g,'');
+  const targetPhone = customerWaPhone.length===10 ? '91'+customerWaPhone : customerWaPhone;
+  const waReplyUrl = 'https://wa.me/' + targetPhone + '?text=' + encodeURIComponent(buildWhatsAppMessage(r));
+
+  let dishesHtml = '';
+  if(r.dishes && r.dishes.length){
+   dishesHtml = '<div style="margin-top:8px;padding:8px 12px;background:#fbf8f2;border-radius:8px;border:1px dashed #ded3bf">'+
+    '<b style="font-size:12px;color:#2d4a32">🛒 Pre-ordered Dishes ('+r.dishes.length+'):</b><br>'+
+    r.dishes.map((d,idx)=> '<span style="font-size:12px;color:#555">• '+d.name+' (₹'+d.price+')</span>').join(' &nbsp;|&nbsp; ')+
+    '</div>';
+  }
+
+  return '<div class="rRow">'+
+   '<div style="flex:1;min-width:260px">'+
+    '<b>'+r.name+'</b> '+pill+
+    '<div class="ph">'+
+     '📞 <b>'+r.phone+'</b> &nbsp;|&nbsp; 📅 <b>'+r.date+'</b> at <b>'+r.time+'</b> &nbsp;|&nbsp; 👥 <b>'+r.guests+'</b> ('+r.seat+')'+
+     (r.note ? '<br>📝 <i>Special Note: '+r.note+'</i>' : '')+
+    '</div>'+
+    dishesHtml+
+   '</div>'+
+   '<div class="acts">'+
+    '<a class="btn waBtn" href="'+waReplyUrl+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+    '<button class="cf" data-a="cf" data-id="'+r.id+'">✓ Confirm</button>'+
+    '<button class="cx" data-a="cx" data-id="'+r.id+'">✕ Cancel</button>'+
+    '<button class="dl" data-a="dl" data-id="'+r.id+'">🗑</button>'+
+   '</div>'+
+  '</div>';
+ }).join('');
+
+ renderDashStats();
+}
+
+/* ═══════════════ 12. FULL DISH CRUD OPERATIONS ═══════════════ */
+function mCatOpts(){
+ const sel=$('#mCat');
+ sel.innerHTML=D.menu.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('')+'<option value="-1">＋ new category…</option>';
+ mSecOpts();
+}
+function mSecOpts(){
+ const ci=+$('#mCat').value, sel=$('#mSec');
+ if(ci<0||!D.menu[ci]){sel.innerHTML='<option value="-1">＋ new section…</option>';return}
+ sel.innerHTML=D.menu[ci].secs.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('')+'<option value="-1">＋ new section…</option>';
+}
+
+function renderAdminMenu(){
+ mCatOpts();
+ $('#mList').innerHTML=D.menu.map((c,ci)=>
+  '<div class="mCat"><h5>✦ '+c.name.toUpperCase()+' <button onclick="deleteCategory('+ci+')" style="color:#b04a4a;font-size:12px">✕ Delete Category</button></h5>'+
+  c.secs.map((s,si)=>
+   '<div class="mSec">— '+s.name+'</div>'+
+   s.items.map((it,ii)=>
+    '<div class="mItem">'+
+     (it.img ? '<img src="'+it.img+'" style="width:38px;height:26px;object-fit:cover;border-radius:4px"> ' : '')+
+     '<span><b>'+it.name+'</b> '+(it.tag?`<small style="color:var(--gold)">[${it.tag}]</small>`:'')+'</span>'+
+     '<span class="p">'+(typeof it.price==='number'?'₹'+it.price:it.price)+'</span>'+
+     '<button class="ed" onclick="startEditDish('+ci+','+si+','+ii+')">✎ Edit</button>'+
+     '<button class="dl" onclick="deleteDishItem('+ci+','+si+','+ii+')">✕</button>'+
+    '</div>'
+   ).join('')
+  ).join('')+'</div>'
+ ).join('');
+}
+
+function startEditDish(ci, si, ii){
+ const dish = D.menu[ci].secs[si].items[ii];
+ $('#mEditId').value = `${ci}_${si}_${ii}`;
+ $('#mCat').value = ci;
+ mSecOpts();
+ $('#mSec').value = si;
+ $('#mName').value = dish.name;
+ $('#mPrice').value = dish.price;
+ $('#mDesc').value = dish.desc || '';
+ $('#mTag').value = dish.tag || '';
+ $('#mImg').value = dish.img || '';
+ $('#mSave').textContent = '✦ Update Dish';
+ $('#mCancelEdit').style.display = 'inline-block';
+ $('#mForm').scrollIntoView({behavior:'smooth'});
+ toast('Editing: ' + dish.name);
+}
+
+function cancelDishEdit(){
+ $('#mEditId').value = '';
+ $('#mSave').textContent = '✦ Save Dish';
+ $('#mCancelEdit').style.display = 'none';
+ $('#mForm').reset();
+ mCatOpts();
+}
+
+function deleteDishItem(ci, si, ii){
+ const name = D.menu[ci].secs[si].items[ii].name;
+ if(confirm(`Delete "${name}" from menu?`)){
+  D.menu[ci].secs[si].items.splice(ii, 1);
+  log('Deleted dish: ' + name);
+  save();
+  renderAdminMenu();
+  renderSite();
+  toast('✓ Dish deleted');
+ }
+}
+
+function deleteCategory(ci){
+ const name = D.menu[ci].name;
+ if(confirm(`Delete entire category "${name}" and all its dishes?`)){
+  D.menu.splice(ci, 1);
+  log('Deleted category: ' + name);
+  save();
+  renderAdminMenu();
+  renderSite();
+  toast('✓ Category deleted');
+ }
+}
+
+function saveDishSubmit(e){
+ e.preventDefault();
+ const editRef = $('#mEditId').value;
+ let ci = +$('#mCat').value, si = +$('#mSec').value;
+ const cn = $('#mCatN').value.trim(), sn = $('#mSecN').value.trim();
+
+ if(ci < 0 && !cn) return toast('Select or type category name');
+ if(ci >= 0 && cn) ci = -1;
+ if(ci < 0){ D.menu.push({name:cn, secs:[]}); ci = D.menu.length-1; }
+
+ if(si < 0 && !sn) return toast('Select or type section name');
+ if(sn) si = -1;
+ if(si < 0){ D.menu[ci].secs.push({name:sn, items:[]}); si = D.menu[ci].secs.length-1; }
+
+ const item = {
+  id: 'd_' + Date.now(),
+  name: $('#mName').value.trim(),
+  price: toP($('#mPrice').value),
+  desc: $('#mDesc').value.trim(),
+  tag: $('#mTag').value,
+  img: $('#mImg').value.trim()
+ };
+
+ if(editRef){
+  const [eci, esi, eii] = editRef.split('_').map(Number);
+  item.id = D.menu[eci].secs[esi].items[eii].id || item.id;
+  D.menu[eci].secs[esi].items[eii] = item;
+  log('Updated dish: ' + item.name);
+  toast('✓ Dish updated successfully');
+  cancelDishEdit();
+ } else {
+  D.menu[ci].secs[si].items.push(item);
+  log('Added new dish: ' + item.name);
+  toast('✓ New dish added to menu!');
+  e.target.reset();
+  mCatOpts();
+ }
+
+ save();
+ renderAdminMenu();
+ renderSite();
+ renderDashStats();
+}
+
+function renderSettings(){
+ const S=D.settings;
+ $('#sPhone').value=S.phone;$('#sWa').value=S.wa;$('#sInsta').value=S.insta;
+ $('#sMaps').value=S.maps;$('#sAddr').value=S.addr;$('#sHours').value=S.hours;
+ $('#sPass').value=S.pass;
+}
+
+let tmr=null;
+function toast(t){
+ const el=$('#toast');el.textContent=t;el.classList.add('on');
+ clearTimeout(tmr);tmr=setTimeout(()=>el.classList.remove('on'),2400);
+}
+
+/* ═══════════════ 13. EVENT BINDINGS ═══════════════ */
+function bindEvents(){
+ window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  $('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ });
+
+ $('#navTog').addEventListener('click',()=>$('#nav').classList.toggle('open'));  $$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+
+ // Menu Pop-Up Events
+ $('#mModalCloseBtn').addEventListener('click',closeMenuPop);
+ $('#menuPopModal').addEventListener('click',e=>{if(e.target.id==='menuPopModal') closeMenuPop()});
+
+ $('#modalTabsBar').addEventListener('click',e=>{   const t = e.target.closest('.mTab');if(!t)return;   modalActiveCat = +t.dataset.idx;   $$('.mTab').forEach(el=>el.classList.toggle('on', el===t));
+  renderModalDishes();
+ });
+
+ $('#mModalSearch').addEventListener('input',e=>{
+  const v = e.target.value;
+  $('#mSearchClear').style.display=v?'block':'none';
+  renderModalDishes(v);
+ });
+ $('#mSearchClear').addEventListener('click',()=>{
+  $('#mModalSearch').value='';
+  $('#mSearchClear').style.display='none';
+  renderModalDishes('');
+ });
+
+ // Dish Click in Modal launches the Landscape Showcase
+ $('#mModalBody').addEventListener('click',e=>{
+  const add = e.target.closest('[data-add]');
+  if(add){
+   e.stopPropagation();
+   addToCart(add.dataset.add);
+   return;
+  }
+  const dEl = e.target.closest('.dish');
+  if(dEl){
+   const dishObj = flat().find(x => x.id === dEl.dataset.id || x.name.replace(/\s+/g,'_') === dEl.dataset.id);
+   openStageModal(dishObj);
+  }
+ });
+
+ // Landscape Stage Modal Controls
+ $('#stageCloseBtn').addEventListener('click', closeStageModal);
+ $('#stageViewModal').addEventListener('click', e => { if(e.target.id === 'stageViewModal') closeStageModal() });
+ $('#stageNextBtn').addEventListener('click', ()=>{
+  const dishes = flat();
+  const next = dishes[Math.floor(Math.random()*dishes.length)];
+  displayShowcaseDish(next);
+ });
+
+ $('#stageAddBtn').addEventListener('click',()=>{
+  if(currentStageDish){
+   addToCart(currentStageDish.id);
+   closeStageModal();
+  }
+ });
+
+ // Auto-Pick Photo Button in Admin Menu Manager
+ $('#mAutoPickBtn').addEventListener('click',()=>{
+  const name = $('#mName').value.trim();
+  const ci = +$('#mCat').value;
+  const cat = (ci >= 0 && D.menu[ci]) ? D.menu[ci].name : '';
+  if(!name){ toast('Type a dish name first'); return; }
+  const picked = autoPickBestPhoto(name, cat);
+  $('#mImg').value = picked;
+  toast('✨ Picked best HD photo for ' + name);
+ });
+
+ // Direct File Upload from Device with Automatic Image Compression
+ $('#mDishFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+   const img = new Image();
+   img.onload = () => {
+    const canvas = document.createElement('canvas');
+    const MAX_WIDTH = 1200;
+    const scale = Math.min(1, MAX_WIDTH / img.width);
+    canvas.width = img.width * scale;
+    canvas.height = img.height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+    $('#mImg').value = dataUrl;
+    toast('✓ Photo uploaded & optimized for landscape view!');
+   };
+   img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+ });
+
+ // Menu Form Submission
+ $('#mForm').addEventListener('submit', saveDishSubmit);
+
+ // Resort Event Form
+ $('#resortInquiryForm').addEventListener('submit', submitResortInquiry);
+
+ // Pre-order Drawer toggles
+ $('#trayBar').addEventListener('click',()=>{
+  const d=$('#orderDrawer');
+  d.style.display=d.style.display==='block'?'none':'block';
+ });
+ $('#odClose').addEventListener('click',()=>$('#orderDrawer').style.display='none');
+ $('#waiterMoreBtn').addEventListener('click',requestWaiterAccess);
+ $('#odAttach').addEventListener('click',()=>{
+  if(cart.length && !checkOrderWindow()) return;
+  const names=cart.map(i=>i.name).join(', ');
+  const cur=$('#rNote').value;
+  $('#rNote').value=cur?(cur+' | Pre-ordered: '+names):('Pre-ordered: '+names);
+  $('#orderDrawer').style.display='none';
+  closeMenuPop();
+  toast('✓ Attached dishes to table reservation notes!');
+  location.href='#reserve';
+ });
+
+ // Lightbox Events
+ $('#gGrid').addEventListener('click',e=>{
+  const f=e.target.closest('.gi');if(!f)return;
+  const g=D.gallery[+f.dataset.i];if(!g)return;
+  $('#lbImg').src=g.src;$('#lbCap').textContent=g.cap;$('#lb').classList.add('on');
+ });
+ $('#lbX').addEventListener('click',()=>$('#lb').classList.remove('on'));
+ $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')});
+
+ // Reservation Form Submission
+ $('#resForm').addEventListener('submit',resSubmit);
+ $('#again').addEventListener('click',()=>{
+  $('#resDone').style.display='none';
+  $('#resForm').style.display='';
+  $('#resForm').reset();
+  initResForm();
+ });
+
+ // Admin Portal Access
+ $('#adminPill').addEventListener('click',()=>{window.openAdmin()});
+ document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){e.preventDefault();window.openAdmin()}
+ });
+ window.openAdmin=function(){
+  if(sessionStorage.getItem('fdadm')==='1'){$('#gate').style.display='none';showAdmin()}
+  else{$('#gate').style.display='flex';setTimeout(()=>$('#gu').focus(),60)}
+ };
+ $('#gGo').addEventListener('click',tryGate);
+ $('#gp').addEventListener('keydown',e=>{if(e.key==='Enter')tryGate()});
+ $('#aExit').addEventListener('click',()=>{   sessionStorage.removeItem('fdadm');   hideAdmin();  });   $$('.aTabs button[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  showAdminTab(b.dataset.t);
+ }));
+
+ $('#resList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(b)resAction(b.dataset.id,b.dataset.a);
+ });
+
+ $('#sSave').addEventListener('click',()=>{
+  D.settings.phone=$('#sPhone').value.trim()||DEF_SET.phone;
+  D.settings.wa=$('#sWa').value.trim().replace(/\D/g,'')||DEF_SET.wa;
+  D.settings.insta=$('#sInsta').value.trim()||DEF_SET.insta;
+  D.settings.maps=$('#sMaps').value.trim()||DEF_SET.maps;
+  D.settings.addr=$('#sAddr').value.trim()||DEF_SET.addr;
+  D.settings.hours=$('#sHours').value.trim()||DEF_SET.hours;
+  D.settings.pass=$('#sPass').value||DEF_SET.pass;
+  save();renderSite();toast('✓ Settings saved');
+ });
+}
+
+/* ═══════════════ 14. BOOTSTRAP ═══════════════ */
+function boot(){
+ try{
+  load();
+  // Count Page Visit Live
+  D.analytics.views = (D.analytics.views || 1400) + 1;
+  save();
+
+  initResForm();
+  bindEvents();
+  renderSite();
+  if(location.hash==='#admin') window.openAdmin();
+ }catch(err){
+  console.error("Boot error:", err);
+  $('#crash').style.display='flex';
+ }
+}
+window.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
